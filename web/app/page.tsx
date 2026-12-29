@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { project } from "@/components/geo";
-import { answer } from "@/components/lib";
+import { apiGet, apiPost } from "@/components/static-api";
 import { Person, Scene, hash, type Mood } from "@/components/scenes";
 import us from "@/components/us-shapes.json";
 
@@ -64,7 +64,7 @@ export default function Play() {
   const [g, setG] = useState<Shift | null>(null), [s, setS] = useState<Saved | null>(null), [text, setText] = useState(""), [error, setError] = useState(""), [busy, setBusy] = useState(false), [shown, setShown] = useState(DAYS), [tally, setTally] = useState<[number, number]>([0, 0]), title = useRef<HTMLHeadingElement>(null), field = useRef<HTMLInputElement>(null);
   const load = async (shift: number, old?: Saved, count = DEFAULT_MONTHS) => {
     setBusy(true);
-    try { const r: Shift = await fetch(`/api/game?shift=${shift}&count=${DECK}`).then(answer); setG(r); setError(""); const now = old ?? { shift, count, at: -1, done: [], calls: {}, offers: [], over: false }; setS(now); if (now.at >= 0) setText(String(now.offers.at(-1) ?? r.contracts[now.at].low)); setShown(DAYS); return r; }
+    try { const r: Shift = await apiGet<Shift>(`/api/game?shift=${shift}&count=${DECK}`); setG(r); setError(""); const now = old ?? { shift, count, at: -1, done: [], calls: {}, offers: [], over: false }; setS(now); if (now.at >= 0) setText(String(now.offers.at(-1) ?? r.contracts[now.at].low)); setShown(DAYS); return r; }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   };
   const fresh = () => Math.floor(Math.random() * 1e6);
@@ -135,12 +135,12 @@ export default function Play() {
     setBusy(true); setError("");
     const offers = leave ? s!.offers : [...s!.offers, offer];
     try {
-      const r = await fetch("/api/game/offer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ shift: s!.shift, contract: at, count: DECK, offers, away: leave }) }).then(answer);
+      const r = await apiPost("/api/game/offer", { shift: s!.shift, contract: at, count: DECK, offers, away: leave });
       if (r.closed) { const done = [...s!.done, r]; if (!calm()) setShown(0); put({ offers, done }); if (done.length === deck.length && !s!.repeat) { const t: [number, number] = [tally[0] + +won(done), tally[1] + 1]; setTally(t); keep("rain-check-tally", t.join()); } }
       else { put({ offers }); setText(String(tidy(offer * 1.25))); requestAnimationFrame(() => field.current?.select()); }
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
-  async function call() { try { const { record } = await fetch(`/api/game/record?shift=${s!.shift}&contract=${at}&count=${DECK}`).then(answer); put({ calls: { ...s!.calls, [at]: record } }); } catch (e) { setError((e as Error).message); } }
+  async function call() { try { const { record } = await apiGet<{ record: number }>(`/api/game/record?shift=${s!.shift}&contract=${at}&count=${DECK}`); put({ calls: { ...s!.calls, [at]: record } }); } catch (e) { setError((e as Error).message); } }
   const shownDone = playing ? s.done.slice(0, -1) : s.done;
   return (
     <div className="desk">

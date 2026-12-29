@@ -71,9 +71,11 @@ A fresh reviewer reproduced the headline numbers and found these faults. Each fi
 - The amount model (gamma and generalised Pareto) is fitted and checked but not used, because payouts are fixed.
 - MLflow shows the live model's scores for 0.10 inch only.
 
+- **GitHub Pages:** static export configured via `.github/workflows/pages.yml` (`https://lisalic.github.io/rain-check/`), using `web/components/static-api.ts` and precomputed assets in `web/public/static/` (2.05 MB raw, 100 pre-dealt game shifts, 1,013 reporting stations, 73 map bins; regenerated via `scripts/export-pages-data.py`).
+
 ## Decisions for the owner
 1. **AWS.** Estimated under $5 for one EMR Serverless run of 2,000 portfolios. It needs an account, a budget and a higher vCPU quota. Steps: `docs/aws-runbook.md`.
-2. **Repository.** Nothing is committed. Recommended: one repository for this folder. `data/` stays out.
+2. **Repository.** Published to `https://github.com/Lisalic/rain-check`. `data/` stays out.
 3. **Tiered payouts.** Not built. Recommended: leave them out.
 4. **The game.** Play a few shifts and say whether it is fun. The simulation cannot tell.
 5. **Old page test.** Done (deleted on 29 December 2026; `web/scripts/walk.mjs` is the active page walker).

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { apiGet, readAnswer } from "@/components/static-api";
 
 export const money = (cents: number, digits = 0) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: digits, minimumFractionDigits: digits });
 export const short = (dollars: number) => { const a = Math.abs(dollars); const s = a >= 1e9 ? `${(a / 1e9).toFixed(1)}B` : a >= 1e6 ? `${(a / 1e6).toFixed(a >= 1e7 ? 0 : 1)}M` : a >= 1e3 ? `${Math.round(a / 1e3)}k` : `${Math.round(a)}`; return `${dollars < 0 ? "-" : ""}$${s}`; };
@@ -11,17 +12,13 @@ export const PLACES: [string, number, number][] = [["Austin, TX", 30.27, -97.74]
 export const coords = (lat: number, lon: number) => `${Math.abs(lat).toFixed(2)}° ${lat < 0 ? "S" : "N"}, ${Math.abs(lon).toFixed(2)}° ${lon < 0 ? "W" : "E"}`;
 
 /** Reads an answer. If the quote service is down, the web server answers with something that is not JSON. */
-export async function answer(r: Response) {
-  const j = await r.json().catch(() => null);
-  if (!r.ok) throw new Error(typeof j?.detail === "string" ? j.detail : r.status >= 500 ? "Service not answering" : r.status === 422 ? "Contiguous US only" : `error ${r.status}`);
-  return j;
-}
+export const answer = readAnswer;
 
 export function useApi<T>(path: string): { data?: T; error?: string } {
   const [state, set] = useState<{ data?: T; error?: string }>({});
   useEffect(() => {
     let on = true;
-    fetch(path).then(answer)
+    apiGet<T>(path)
       .then((data) => on && set({ data }), (e) => on && set((s) => ({ ...s, error: String(e.message ?? e) })));
     return () => { on = false; };
   }, [path]);

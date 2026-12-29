@@ -11,6 +11,7 @@ dbt/logs/
 dbt/.user.yml
 web/node_modules/
 web/.next/
+web/out/
 **/__pycache__/
 *.egg-info/
 raincheck.zip

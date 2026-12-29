@@ -2,6 +2,8 @@
 
 Rain Check is a simulated weather-insurance pricing and risk engine built on 40+ years of NOAA GHCN-Daily observations across the contiguous US using Spark, R (`mgcv`), dbt/DuckDB, Airflow, MLflow, and Next.js. It exposes the pricing engine and simulation outputs through a browser pricing game, coverage calculator map, and stress-test dashboard.
 
+Live demo: [lisalic.github.io/rain-check](https://lisalic.github.io/rain-check/) (static browser build with precomputed model outputs).
+
 ![Rain Check pricing desk interface](docs/images/game.png)
 
 ## Quick Start

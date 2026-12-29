@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DatePicker, Segments, Select } from "@/components/controls";
-import { Bars, PLACES, Wait, ahead, answer, coords, day, money, pct } from "@/components/lib";
+import { Bars, PLACES, Wait, ahead, coords, day, money, pct } from "@/components/lib";
+import { apiGet, apiPost } from "@/components/static-api";
 import { Key, RainMap, at, grid, type Cells, type Spot } from "@/components/rain-map";
 
 const PARTS: [string, string, string][] = [["expected_payout", "Average payout", "var(--ink)"], ["model_uncertainty", "Uncertainty in the rain estimate", "var(--limits)"], ["distance", "Distance to the station", "var(--storms)"], ["capital", "Money held back for storms", "var(--model)"], ["crowding", "Busy day in this area", "var(--bad)"], ["expenses", "Expenses", "var(--axis)"]];
@@ -10,7 +11,7 @@ const plain = (s: string) => s.replace(/\bFld\b/, "Field").replace(/\bIntl\b/, "
 const FIRST = 14, LAST = 540, yearDay = (iso: string) => Math.min(365, Math.round((Date.UTC(2025, +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - Date.UTC(2025, 0, 0)) / 864e5));
 /** The next date with this day of the year that can still be insured. */
 const next = (n: number) => { const y = +ahead(FIRST).slice(0, 4), md = new Date(Date.UTC(2025, 0, n)).toISOString().slice(4, 10), a = `${y}${md}`; return a >= ahead(FIRST) ? a : `${y + 1}${md}`; };
-const post = async (path: string, body: object) => answer(await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
+const post = apiPost;
 
 export default function MapPage() {
   // The first date depends on today, so it is set in the browser and not in the built page.
@@ -28,7 +29,7 @@ export default function MapPage() {
   const cells = have ?? last.current, g = useMemo(() => (cells ? grid(cells)[0] : null), [cells]), amount = +text.replace(/,/g, "") || 0;
   useEffect(() => {
     if (!date || asked.current.has(bin)) return;
-    const id = setTimeout(() => { asked.current.add(bin); fetch(`/api/map?day=${bin * 5 + 1}`).then(answer).then((d) => { setAll((a) => ({ ...a, [bin]: d.cells })); setMapError(""); }, (e) => { asked.current.delete(bin); setPlaying(false); setMapError(e.message); }); }, asked.current.size && !playing ? 70 : 0);
+    const id = setTimeout(() => { asked.current.add(bin); apiGet<{ cells: Cells }>(`/api/map?day=${bin * 5 + 1}`).then((d) => { setAll((a) => ({ ...a, [bin]: d.cells })); setMapError(""); }, (e) => { asked.current.delete(bin); setPlaying(false); setMapError(e.message); }); }, asked.current.size && !playing ? 70 : 0);
     return () => clearTimeout(id);
   }, [bin, playing, date]);
   useEffect(() => { if (!playing || !have) return; const id = setTimeout(() => setDate(next(n + 5 > 365 ? 1 : n + 5)), 130); return () => clearTimeout(id); }, [playing, have, n]);
