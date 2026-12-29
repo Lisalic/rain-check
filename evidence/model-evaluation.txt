@@ -1,0 +1,155 @@
+# command:  scripts/r.sh Rscript --no-site-file R/evaluate.R full
+# date:     2026-12-24T02:14:01+00:00
+# code:     uncommitted, source sha256 59061afd7fad0d33
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 8.57
+
+
+== threshold 0.10 inch ==
+    method           group     brier  log_loss  expected actual    days
+1 baseline  known stations 0.1302201 0.4188278 503303.40 514871 3148554
+2 baseline unseen stations 0.1341377 0.4311470  90721.80  92059  551094
+3    model  known stations 0.1299493 0.4176729 491786.23 514871 3148554
+4    model unseen stations 0.1327041 0.4260693  87951.71  92059  551094
+            group improvement          lo          hi
+1  known stations 0.002079037 0.001413200 0.002777335
+2 unseen stations 0.010687237 0.008263048 0.013486331
+    method           group         ece
+1 baseline  known stations 0.006284724
+2 baseline unseen stations 0.010222372
+3    model  known stations 0.007361190
+4    model unseen stations 0.007452969
+    method           group    ratio  ratio_lo ratio_hi blocks
+1 baseline  known stations 1.022983 1.0018567 1.044773     90
+2 baseline unseen stations 1.014740 0.9894922 1.040478     90
+3    model  known stations 1.046941 1.0254238 1.068142     90
+4    model unseen stations 1.046699 1.0234373 1.071044     90
+  method           region      brier  log_loss  expected actual   days
+1  model          Central 0.16547424 0.5114645  82270.35  86346 405845
+2  model        Northeast 0.17163874 0.5265698 106899.58 109713 495261
+3  model Northern Rockies 0.09435610 0.3292326  37838.62  38454 351262
+4  model        Northwest 0.12711401 0.4045646  46935.96  46606 262106
+5  model            South 0.12424172 0.4094927  93644.21 101406 676665
+6  model        Southeast 0.16329530 0.5056064 113041.51 121806 575076
+7  model        Southwest 0.07369926 0.2717917  23439.55  24019 291003
+8  model    Upper Midwest 0.14649092 0.4658301  48950.86  51700 284455
+9  model             West 0.06304078 0.2245074  26717.31  26880 357975
+      ratio  ratio_lo ratio_hi blocks         ece
+1 1.0495397 1.0058266 1.098578     10 0.010072950
+2 1.0263183 0.9836250 1.077555     10 0.007262202
+3 1.0162632 0.9372052 1.101406     10 0.005005121
+4 0.9929701 0.9391576 1.055252     10 0.008276419
+5 1.0828859 1.0255995 1.138884     10 0.011470648
+6 1.0775334 1.0302252 1.128464     10 0.015240579
+7 1.0247212 0.9292951 1.114401     10 0.003609621
+8 1.0561612 1.0022469 1.117484     10 0.011092521
+9 1.0060895 0.8533093 1.157602     10 0.003121369
+  method season     brier  log_loss expected actual   days     ratio  ratio_lo
+1  model autumn 0.1178602 0.3898409 132122.0 131045 911798 0.9918482 0.9430503
+2  model spring 0.1430072 0.4520292 153043.2 165955 913412 1.0843667 1.0392543
+3  model summer 0.1332659 0.4212696 157988.5 164082 963346 1.0385690 1.0040065
+4  model winter 0.1271162 0.4123585 136584.1 145848 911092 1.0678255 1.0306438
+  ratio_hi blocks         ece
+1 1.042815     90 0.003099621
+2 1.131893     90 0.014418712
+3 1.068690     90 0.008500375
+4 1.106716     90 0.010185904
+
+== threshold 0.25 inch ==
+    method           group      brier  log_loss  expected actual    days
+1 baseline  known stations 0.08986242 0.3133623 318265.04 328071 3148554
+2 baseline unseen stations 0.09282014 0.3242470  57492.47  58857  551094
+3    model  known stations 0.08963721 0.3120479 310411.01 328071 3148554
+4    model unseen stations 0.09194273 0.3195614  55214.46  58857  551094
+            group improvement          lo          hi
+1  known stations 0.002506120 0.001935496 0.003080919
+2 unseen stations 0.009452811 0.007151469 0.012122615
+    method           group         ece
+1 baseline  known stations 0.005461643
+2 baseline unseen stations 0.009232585
+3    model  known stations 0.005631091
+4    model unseen stations 0.006609648
+    method           group    ratio  ratio_lo ratio_hi blocks
+1 baseline  known stations 1.030811 1.0075691 1.055484     90
+2 baseline unseen stations 1.023734 0.9930957 1.054816     90
+3    model  known stations 1.056892 1.0314722 1.082764     90
+4    model unseen stations 1.065971 1.0392696 1.091410     90
+  method           region      brier  log_loss expected actual   days    ratio
+1  model          Central 0.11941836 0.4006320 53716.25  56858 405845 1.058488
+2  model        Northeast 0.12030488 0.4040893 68150.47  69571 495261 1.020844
+3  model Northern Rockies 0.05153755 0.2019905 19461.76  19753 351262 1.014965
+4  model        Northwest 0.07695714 0.2668509 25051.03  25233 262106 1.007264
+5  model            South 0.09233998 0.3255820 64956.47  71347 676665 1.098382
+6  model        Southeast 0.12423065 0.4118513 78717.37  85195 575076 1.082290
+7  model        Southwest 0.03748729 0.1592772 11036.33  11546 291003 1.046181
+8  model    Upper Midwest 0.09545388 0.3358486 28414.31  30885 284455 1.086952
+9  model             West 0.04075247 0.1562943 16121.49  16540 357975 1.025960
+   ratio_lo ratio_hi blocks         ece
+1 1.0047545 1.113206     10 0.007865221
+2 0.9669138 1.085856     10 0.003912204
+3 0.9171856 1.122655     10 0.002337499
+4 0.9419799 1.074378     10 0.005257191
+5 1.0349684 1.167291     10 0.009444163
+6 1.0309323 1.134983     10 0.011263956
+7 0.9387948 1.149804     10 0.002813619
+8 1.0150420 1.163460     10 0.009742883
+9 0.8502949 1.205342     10 0.002646721
+  method season      brier  log_loss  expected actual   days     ratio ratio_lo
+1  model autumn 0.08074156 0.2900679  84625.00  83773 911798 0.9899321 0.933639
+2  model spring 0.09811941 0.3372660  95573.66 104394 913412 1.0922884 1.041626
+3  model summer 0.09601819 0.3262687 103698.80 108958 963346 1.0507161 1.013244
+4  model winter 0.08468356 0.2982710  81728.01  89803 911092 1.0988032 1.051993
+  ratio_hi blocks         ece
+1 1.052769     90 0.003737560
+2 1.144595     90 0.009806051
+3 1.085603     90 0.006437069
+4 1.143651     90 0.008905627
+
+== threshold 0.50 inch ==
+    method           group      brier  log_loss  expected actual    days
+1 baseline  known stations 0.05417569 0.2098081 180072.01 186153 3148554
+2 baseline unseen stations 0.05543576 0.2165037  32610.15  33089  551094
+3    model  known stations 0.05400574 0.2083390 174533.46 186153 3148554
+4    model unseen stations 0.05499772 0.2124313  30810.85  33089  551094
+            group improvement          lo          hi
+1  known stations 0.003137043 0.002604192 0.003721423
+2 unseen stations 0.007901734 0.005916953 0.010217222
+    method           group         ece
+1 baseline  known stations 0.003630310
+2 baseline unseen stations 0.005970786
+3    model  known stations 0.003702266
+4    model unseen stations 0.004133860
+    method           group    ratio  ratio_lo ratio_hi blocks
+1 baseline  known stations 1.033770 1.0024382 1.063592     90
+2 baseline unseen stations 1.014684 0.9781816 1.052549     90
+3    model  known stations 1.066575 1.0358271 1.097514     90
+4    model unseen stations 1.073940 1.0421842 1.107219     90
+  method           region      brier   log_loss  expected actual   days
+1  model          Central 0.07275716 0.27435270 30198.951  32285 405845
+2  model        Northeast 0.07048465 0.26848232 37511.558  37951 495261
+3  model Northern Rockies 0.02468389 0.10957828  8846.878   9105 351262
+4  model        Northwest 0.03786744 0.14570480 10981.610  11484 262106
+5  model            South 0.06213678 0.23889943 41361.030  45830 676665
+6  model        Southeast 0.08355161 0.30470542 49274.967  53511 575076
+7  model        Southwest 0.01481611 0.07419221  4203.814   4424 291003
+8  model    Upper Midwest 0.05190067 0.20818007 14441.291  15823 284455
+9  model             West 0.02275977 0.09595688  8524.214   8829 357975
+     ratio  ratio_lo ratio_hi blocks          ece
+1 1.069077 1.0006811 1.138120     10 0.0051400130
+2 1.011715 0.9349920 1.107995     10 0.0010868453
+3 1.029177 0.9152754 1.152416     10 0.0007348422
+4 1.045748 0.9559836 1.133238     10 0.0036821437
+5 1.108048 1.0386879 1.179058     10 0.0066044050
+6 1.085967 1.0326690 1.143815     10 0.0073660402
+7 1.052378 0.9254180 1.167697     10 0.0009136792
+8 1.095678 1.0117271 1.185058     10 0.0049423558
+9 1.035755 0.8376747 1.249810     10 0.0008514160
+  method season      brier  log_loss expected actual   days     ratio  ratio_lo
+1  model autumn 0.04896433 0.1948241 48922.88  48273 911798 0.9867163 0.9184095
+2  model spring 0.05748715 0.2206559 51927.69  57388 913412 1.1051521 1.0363499
+3  model summer 0.06059474 0.2274242 60672.28  64408 963346 1.0615721 1.0195295
+4  model winter 0.04919389 0.1918115 43821.46  49173 911092 1.1221214 1.0645716
+  ratio_hi blocks         ece
+1 1.057217     90 0.002273996
+2 1.172939     90 0.005984287
+3 1.101121     90 0.004255110
+4 1.184633     90 0.005916876

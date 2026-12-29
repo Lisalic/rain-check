@@ -1,0 +1,26 @@
+# Books and customers of the planned tests, see docs/decisions/008. Kept apart from assumptions.yaml because prices do not depend on it.
+books:
+  today: {}
+  crowded: { cities: [Dallas, Houston, San Antonio, Austin, New Orleans] }
+  large: { per_year: 60000 }
+customers:
+  base: {}
+  none_informed: { informed_share: 0.0 }
+  half_informed: { informed_share: 0.5 }
+  all_informed: { informed_share: 1.0 }
+  big_tickets: { payout_log_sd: 1.2 }
+runs:   # book, customers, threshold, limits scale, portfolios
+  - [today, base, "0.10", 1, 100]
+  - [crowded, base, "0.10", 1, 100]
+  - [large, base, "0.10", 1, 40]
+  - [large, base, "0.10", 10, 40]
+  - [today, none_informed, "0.10", 1, 100]
+  - [today, half_informed, "0.10", 1, 100]
+  - [today, all_informed, "0.10", 1, 100]
+  - [today, big_tickets, "0.10", 1, 100]
+  - [crowded, half_informed, "0.10", 1, 100]
+  - [large, half_informed, "0.10", 1, 40]
+  - [today, base, "0.25", 1, 100]
+  - [today, base, "0.50", 1, 100]
+  - [crowded, base, "0.25", 1, 100]
+  - [crowded, base, "0.50", 1, 100]

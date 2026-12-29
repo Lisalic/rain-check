@@ -1,0 +1,182 @@
+---
+title: "Rain Check: what the rain records look like, and how well the model predicts them"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute: { echo: false, warning: false, message: false }
+---
+
+```{r}
+knitr::opts_knit$set(root.dir = Sys.getenv("PROJECT", "/work"))
+```
+
+```{r}
+source("R/lib.R"); library(ggplot2); library(patchwork); library(scales)
+theme_set(theme_minimal(base_size = 12)); blue <- "#2a78d6"; orange <- "#eb6834"
+st <- load_stations(); sy <- open_dataset("data/lake/station_year") |> collect()
+stats <- fromJSON("data/lake/to_parquet_stats.json")
+ths <- c("0.10", "0.25", "0.50"); suffix <- c("", "_0.25", "_0.50")
+evs <- setNames(lapply(suffix, \(x) fromJSON(sprintf("data/models/eval_full%s.json", x))), ths); ev <- evs[["0.10"]]
+all_th <- function(f) bind_rows(lapply(ths, \(t) f(evs[[t]]) |> mutate(threshold = t)))
+cal <- bind_rows(lapply(seq_along(ths), \(i) fromJSON(sprintf("data/models/calibration_full%s.json", suffix[i])) |> mutate(threshold = paste(ths[i], "inch"))))
+rng <- function(x, lo, hi) sprintf("%.3f (%.3f to %.3f)", x, lo, hi)
+```
+
+The archive holds `r comma(stats$rows_in)` US rainfall rows for `r stats$years`. `r comma(stats$rows_failed_quality)` failed one of NOAA's own checks and were dropped. `r comma(stats$trace_rows)` were traces, too little to measure, and count as zero.
+
+## Trap 1: the volunteer's day ends in the morning
+
+```{r}
+#| fig-height: 3.4
+#| fig-cap: "Share of reported observation times, 2024. Volunteers read the gauge in the morning, so their 14 May is mostly 13 May."
+obs <- open_dataset("data/lake/prcp") |> filter(year == 2024, !is.na(obs_time)) |> mutate(type = if_else(substr(station, 1, 3) == "USW", "Airports and similar (USW)", "Volunteers and others")) |>
+  group_by(type, hour = obs_time %/% 100L) |> summarise(n = n()) |> collect() |> group_by(type) |> mutate(share = n / sum(n))
+ggplot(obs, aes(hour, share)) + geom_col(fill = blue, width = .8) + facet_wrap(~type) + scale_y_continuous(labels = percent) + labs(x = "Hour of observation (24 is midnight)", y = NULL)
+```
+
+That is why only airport-type stations settle policies. The few of them that still report in the morning were removed.
+
+## Trap 2: 0.10 inch is stored as 25, not 25.4
+
+NOAA stores tenths of a millimetre. A day with exactly 0.10 inch is 2.54 mm and appears as 25. Comparing with 25.4 would silently lose these days.
+
+```{r}
+v <- open_dataset("data/lake/settlement_daily") |> filter(year == 2024, prcp_tenths_mm %in% c(20L, 23L, 25L, 28L, 30L, 33L)) |> count(prcp_tenths_mm) |> collect() |> arrange(prcp_tenths_mm)
+knitr::kable(v, col.names = c("Stored value", "Station-days in 2024"), format.args = list(big.mark = ","))
+```
+
+## Trap 3: stations come and go
+
+```{r}
+#| fig-height: 3
+#| fig-cap: "Airport-type stations with at least 330 days of data. Using only those alive today would hide the ones that closed."
+sy |> filter(substr(station, 1, 3) == "USW", days >= 330) |> count(year) |> ggplot(aes(year, n)) + geom_line(colour = blue, linewidth = 1) + expand_limits(y = 0) + labs(x = NULL, y = "Stations")
+```
+
+## Trap 4: a missing day is not a dry day
+
+```{r}
+gap <- sy |> filter(year == 2024, substr(station, 1, 3) == "USW")
+```
+
+In 2024, `r comma(sum(gap$days < 366))` of `r comma(nrow(gap))` airport-type stations with any data missed at least one day, `r percent(sum(366 - gap$days) / (366 * nrow(gap)), .1)` of all their station-days. A missing day has no row at all. Counting it as zero would make places look drier and would refuse claims that should be paid. The model counts only the days that were observed, and settlement turns to a backup station and then refunds.
+
+## Trap 5: traces and multi-day totals
+
+A *trace* is rain too little to measure. It counts as zero, which is below every threshold. A *multi-day total* is one reading covering several days, for example after a weekend. NOAA stores it as a separate element (MDPR). Only the daily element (PRCP) is read, so a three-day total can never look like one very wet day.
+
+## Rain has a season, and the season depends on the place
+
+```{r}
+#| fig-height: 6
+b <- load_bins(1995L, 2024L) |> inner_join(st |> select(station, region), by = "station") |> pivot_longer(c(wet10, wet25, wet50), names_to = "wet") |>
+  group_by(region, bin, wet) |> summarise(p = sum(value) / sum(n), .groups = "drop") |> mutate(threshold = paste(ths[match(wet, c("wet10", "wet25", "wet50"))], "inch"))
+ggplot(b, aes(as.Date("2025-01-01") + bin * 5, p, colour = threshold)) + geom_line() + facet_wrap(~region) + scale_x_date(date_labels = "%b", date_breaks = "3 months") + scale_y_continuous(labels = percent, limits = c(0, NA)) + theme(legend.position = "top") + labs(x = NULL, y = "Days at or above the threshold", colour = NULL)
+```
+
+## Does the model beat counting?
+
+Trained on `r paste(ev$train, collapse = " to ")`, tested on `r paste(ev$test, collapse = " to ")`. `r ev$stations_unseen` stations were hidden completely, the same ones for every threshold. "Counting" means the share of wet days within a week of the date in the training years, at the station itself or, for a hidden one, at its nearest neighbour. The Brier score is the mean squared error of the probability; lower is better.
+
+```{r}
+skill <- all_th(\(e) e$overall |> select(group, method, brier) |> pivot_wider(names_from = method, values_from = brier) |> inner_join(e$improvement_over_baseline, by = "group"))
+knitr::kable(skill |> transmute(`Threshold (inch)` = threshold, Stations = group, `Model Brier` = round(model, 4), `Counting Brier` = round(baseline, 4), `Gain` = percent(improvement, .01), `95% range` = paste(percent(lo, .01), "to", percent(hi, .01))))
+known <- skill |> filter(group == "known stations"); unseen <- skill |> filter(group == "unseen stations")
+beats <- skill |> group_by(threshold) |> summarise(both = all(lo > 0))
+```
+
+**At stations with a long record of their own the gain is small**: `r paste(percent(known$improvement, .01), collapse = ", ")` at `r paste(ths, collapse = ", ")` inch. At hidden stations, where counting has to borrow from a neighbour, it is `r paste(percent(unseen$improvement, .01), collapse = ", ")`. `r if (all(beats$both)) "All three thresholds beat counting on both kinds of station, in the sense that the whole 95% range is above zero." else paste("Not beating counting on both kinds of station (95% range reaching zero or below):", paste(beats$threshold[!beats$both], collapse = ", "), "inch.")`
+
+Always quoting one overall average scores `r paste(sapply(evs, \(e) round(e$climatology_brier, 4)), collapse = ", ")` at the three thresholds, so even counting removes only a few percent of the error. The rest is weather that nobody can know months ahead. Scores of different thresholds cannot be compared with each other, because rarer events have smaller scores.
+
+## Are the probabilities right?
+
+The ratio is wet days that happened divided by wet days the model expected: above 1 means it rained more than predicted. Ranges are 95% intervals from resampling whole blocks of one year in one region, because nearby stations and days move together.
+
+```{r}
+tot <- all_th(\(e) e$calibration_ratio |> left_join(e$calibration_error, by = c("method", "group"))) |> mutate(method = if_else(method == "model", "model", "counting"))
+knitr::kable(tot |> arrange(threshold, group, desc(method)) |> transmute(`Threshold (inch)` = threshold, Stations = group, Method = method, `Actual / expected` = rng(ratio, ratio_lo, ratio_hi), `Calibration error` = percent(ece, .01)))
+pair <- tot |> select(threshold, group, method, ratio) |> pivot_wider(names_from = method, values_from = ratio)
+worse <- sum(abs(pair$model - 1) > abs(pair$counting - 1))
+```
+
+The model sorts days and places slightly better than counting (a lower Brier score), but **its overall level is further from the truth than counting's in `r worse` of `r nrow(pair)` cases**. A lower score does not mean better calibration.
+
+### By predicted probability
+
+```{r}
+#| fig-height: 4.5
+#| fig-cap: "Known and unseen stations, 5-point probability bands with more than 2,000 station-days. Bars are 95% ranges; on the dashed line the model is right."
+cal |> filter(method == "model", days > 2000) |> ggplot(aes(predicted, ratio, colour = group)) + geom_hline(yintercept = 1, linetype = 2, colour = "grey50") + geom_pointrange(aes(ymin = ratio_lo, ymax = ratio_hi), size = .2) + facet_wrap(~threshold, scales = "free_x") + scale_colour_manual(values = c(`known stations` = blue, `unseen stations` = orange)) + scale_x_continuous(labels = percent) + theme(legend.position = "top") + labs(colour = NULL, x = "Predicted", y = "Actual / expected")
+```
+
+### By region
+
+```{r}
+reg <- all_th(\(e) e$by_region |> filter(method == "model"))
+knitr::kable(reg |> transmute(Region = region, threshold = paste(threshold, "inch"), v = rng(ratio, ratio_lo, ratio_hi)) |> pivot_wider(names_from = threshold, values_from = v))
+```
+
+### By season
+
+```{r}
+sea <- all_th(\(e) e$by_season |> filter(method == "model"))
+knitr::kable(sea |> transmute(Season = season, threshold = paste(threshold, "inch"), v = rng(ratio, ratio_lo, ratio_hi)) |> pivot_wider(names_from = threshold, values_from = v))
+```
+
+### By region and season
+
+```{r}
+#| fig-height: 7.5
+#| fig-cap: "Actual / expected. A star marks a cell whose 95% range does not include 1."
+rs <- all_th(\(e) e$by_region_season |> filter(method == "model")) |> mutate(off = ratio_lo > 1 | ratio_hi < 1)
+ggplot(rs, aes(factor(season, c("winter", "spring", "summer", "autumn")), region, fill = pmin(pmax(ratio, 0.7), 1.3))) + geom_tile(colour = "white") + geom_text(aes(label = paste0(sprintf("%.2f", ratio), ifelse(off, "*", ""))), size = 3) +
+  facet_wrap(~paste(threshold, "inch"), ncol = 1) + scale_fill_gradient2(low = orange, mid = "grey95", high = blue, midpoint = 1, limits = c(0.7, 1.3)) + labs(x = NULL, y = NULL, fill = NULL)
+```
+
+## Where the model is weak
+
+```{r}
+weak <- rs |> filter(off) |> arrange(desc(abs(log(ratio))))
+dry <- weak |> filter(ratio > 1); wet <- weak |> filter(ratio < 1)
+total <- all_th(\(e) e$calibration_ratio |> filter(method == "model", group == "known stations"))
+# Regions and seasons where the range lies above 1 at all three thresholds.
+always <- function(d, col) d |> group_by(across(all_of(col))) |> summarise(all = all(ratio_lo > 1)) |> filter(all) |> pull(all_of(col))
+```
+
+**The main weakness is that it rained more than the model expected** in the test years: `r paste(percent(total$ratio - 1, .1), collapse = ", ")` more wet days at known stations at `r paste(ths, collapse = ", ")` inch`r if (all(total$ratio_lo > 1)) ", and none of the three 95% ranges of the ratio reaches down to 1" else ""`. The shortfall is there at all three thresholds in these regions: `r paste(always(reg, "region"), collapse = ", ")`; and in these seasons: `r paste(always(sea, "season"), collapse = ", ")`. A trend fitted to the training years and then held still does not follow whatever changed afterwards.
+
+`r nrow(weak)` of `r nrow(rs)` region, season and threshold cells have a range that excludes 1: in `r nrow(dry)` it rained more than predicted (the probability, and so the price before margins, was too low) and in `r nrow(wet)` less. The ten furthest off:
+
+```{r}
+knitr::kable(head(weak, 10) |> transmute(Region = region, Season = season, `Threshold (inch)` = threshold, `Actual / expected` = rng(ratio, ratio_lo, ratio_hi), `Station-days` = comma(days)))
+```
+
+With `r nrow(rs)` cells, a few would fall outside their range by chance alone. A range here rests on only ten test years, so treat it as rough.
+
+```{r}
+#| results: asis
+f <- "data/models/improvements.json"
+if (file.exists(f)) {
+  imp <- fromJSON(f)
+  cat("## Two changes that were tried\n\nThe rule was written down before the runs: train on 1985 to 2009, score on 2010 to 2014, and keep a change only if its gain on hidden stations is at least 0.1% with a 95% range above zero.\n")
+  print(knitr::kable(imp |> transmute(Change = gsub("_", " ", change), Stations = stations, Gain = percent(gain, .01), `95% range` = paste(percent(lo, .01), "to", percent(hi, .01)), `Ratio before` = round(ratio_now, 3), `Ratio after` = round(ratio_new, 3))))
+  cat("\n", if (any(imp$keep)) paste("Passed the rule:", paste(gsub("_", " ", imp$change[imp$keep]), collapse = ", "), ".") else "Neither passed, so the model was left as it was.", "\n")
+}
+```
+
+## Very heavy days
+
+Ordinary rainy days follow a gamma distribution, the wettest 2% a generalised Pareto. The last two columns check the fit: the amount exceeded on one rainy day in a thousand, from the model and in the data.
+
+```{r}
+a <- read_parquet("data/models/m-2026-12/amount.parquet")
+knitr::kable(a |> transmute(Region = region, Half = if_else(warm, "Apr to Sep", "Oct to Mar"), `Rainy days` = comma(wet_days), `Tail starts (mm)` = round(tail_from_mm, 1), `Tail shape` = round(gpd_shape, 2), `1 in 1,000, model (mm)` = round(mm_1_in_1000), `1 in 1,000, data (mm)` = round(observed_1_in_1000)))
+```
+
+## What this does not show
+
+Only the contiguous US and only airport-type stations. One split in time: ten test years, so a run of unusual years moves every number. The ranges show that sampling noise, not the chance that the climate keeps changing. The long-term trend is held at the last training year. The 2015 to 2024 results had already been seen when the two changes were proposed, although they were not used to choose between them.
+
+Data: NOAA Global Historical Climatology Network Daily (Menne et al., 2012), public bucket `noaa-ghcn-pds`.

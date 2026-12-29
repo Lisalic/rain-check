@@ -1,0 +1,13 @@
+# command:  .venv/bin/python scripts/load-quotes.py http://127.0.0.1:8300 15
+# date:     2026-12-24T07:22:16+00:00
+# code:     uncommitted, source sha256 ad39c8f0f962d49b
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 12.88
+
+callers  kind   requests  per second  median ms  p95 ms  p99 ms  refused (limits)  errors
+      1  quote      3204       213.6        2.3     4.0     7.7                 0       0
+      1  buy         636        42.4        8.7    18.9    36.8                 0       0
+     10  quote      3778       251.9       30.8    60.1    75.4                 0       0
+     10  buy         719        47.9       28.6    55.9    69.3                 0       0
+     50  quote      3691       246.1      165.0   222.1   275.0                 0       0
+     50  buy         791        52.7      162.1   220.1   275.3                 0       0
+ten buyers for the last place: [200, 409, 409, 409, 409, 409, 409, 409, 409, 409]

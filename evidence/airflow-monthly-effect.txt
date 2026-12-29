@@ -1,0 +1,53 @@
+# Checksums of the live model, its files and the shown evaluation before and after the two monthly runs in Airflow (in a copy of the project, 24 December 2026)
+# The approved candidate has the same training years as the live model, so its scores are the same. This shows the switch, not an improvement.
+changed by the approved candidate:
+1,4c1,4
+< 33722e0dd3d0cc8932232d3c06e5227fefc61b351f67e6c55f1374caa4fd592a  data/models/live.json
+< e19efece93dfa172d89709178225bd1e38424b2fdbb389ec8f68588cb86cde29  data/models/eval_full_0.25.json
+< c4617321ceb77a51c05b8bdc50e6f82df266b54cb1c506fc8c182b54bd8a7e4f  data/models/eval_full_0.50.json
+< 02181d2586e63c4df39543c36eeb5bbadc177f89aaad6611ee7d67cdc1eeb2f7  data/models/eval_full.json
+---
+> ad1552610f5a14aacfa9ee22ae03e1e394d8a4bf44f953c5ee3b0ac5468c877c  data/models/live.json
+> b8f75814fa3f2c1f0fb8f8b2cde6ba1f71e504c767152fe69af4357c4a475937  data/models/eval_full_0.25.json
+> 9064b5b76fd5b8002d5da75ee3182d3fa5ea42cd564854991ff9fd62db51ce0c  data/models/eval_full_0.50.json
+> d473455fae673849c72c5651587b9c807a330a1a18452b0233b60c15a8873c87  data/models/eval_full.json
+changed by the refused candidate:
+nothing
+[
+ {
+  "version": 1,
+  "kind": "full",
+  "run_id": "m-2026-12",
+  "decision": "approved",
+  "reason": "passed every check",
+  "live": false,
+  "at": "2026-12-22T22:02:26.440000+00:00"
+ },
+ {
+  "version": 2,
+  "kind": "no_season",
+  "run_id": "",
+  "decision": "rejected",
+  "reason": "failed: better than the baseline on known stations; failed: better than the baseline on unseen stations; failed: not worse than the live model",
+  "live": false,
+  "at": "2026-12-22T22:02:31.124000+00:00"
+ },
+ {
+  "version": 3,
+  "kind": "full",
+  "run_id": "m-2026-12-23",
+  "decision": "approved",
+  "reason": "passed every check",
+  "live": true,
+  "at": "2026-12-24T07:59:54.881000+00:00"
+ },
+ {
+  "version": 4,
+  "kind": "no_season",
+  "run_id": "m-2027-01-03",
+  "decision": "rejected",
+  "reason": "failed: better than the baseline on known stations; failed: better than the baseline on unseen stations; failed: not worse than the live model; failed: its tables are not worse than the live ones on later years; failed: better than the baseline on known stations at 0.25 inch; failed: better than the baseline on unseen stations at 0.25 inch; failed: not worse than the live model at 0.25 inch; failed: its tables are not worse than the live ones on later years at 0.25 inch; failed: better than the baseline on known stations at 0.50 inch; failed: better than the baseline on unseen stations at 0.50 inch; failed: not worse than the live model at 0.50 inch; failed: its tables are not worse than the live ones on later years at 0.50 inch",
+  "live": false,
+  "at": "2026-12-24T08:04:43.841000+00:00"
+ }
+]

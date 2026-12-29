@@ -1,0 +1,37 @@
+# Every pricing and simulation assumption. Bump `version` with any change; each policy stores the version it used.
+version: "2026-12-1"
+thresholds_tenths_mm: {"0.10": 25, "0.25": 63, "0.50": 127}
+rules:
+  min_days_ahead: 14
+  max_days_ahead: 540
+  max_station_km: 80        # further away: refused
+  backup_station_km: 120
+  min_payout_cents: 10000
+  max_payout_cents: 5000000
+pricing:
+  expense_ratio: 0.12        # share of the final price
+  uncertainty_z: 1.0         # standard errors of the rain probability that are charged for
+  distance_load_per_km: 0.0015
+  capital_cost: 0.10         # yearly return wanted on capital held for a policy
+  min_price_share: 0.02      # of the payout
+  default_capital_ratio: 0.06   # capital per dollar insured when no simulation result is available
+limits:                      # maximum payout exposure in cents. Prices rise from `crowding_start` of a limit onwards
+  station_day: 10000000
+  region_day: 25000000
+  total_day: 60000000
+  crowding_start: 0.5
+  crowding_max_load: 0.5     # extra share of the expected payout at a full limit
+capital:
+  confidence: 0.995
+  block_days: 10             # storms last days, so history is resampled in blocks of this length
+settlement:
+  refund_after_days: 30      # a missing reading at both stations after this long means a refund
+customers:                   # invented, see docs/decisions/004
+  per_year: 6000
+  weekend_share: 0.7
+  summer_peak: 1.5
+  payout_log_mean: 13.1      # lognormal, in cents: median about 4,900 dollars
+  payout_log_sd: 0.8
+  markup_min: 0.2            # ordinary buyers accept this much more than their own idea of a fair price
+  markup_max: 1.3
+  informed_share: 0.15       # these know the true long-run rain frequency and only buy when the price is below it

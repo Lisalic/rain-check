@@ -1,0 +1,79 @@
+# command:  scripts/dbt.sh build
+# date:     2026-12-24T07:21:28+00:00
+# code:     uncommitted, source sha256 f68ba031a2b1203a
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 11.08
+
+[0m07:21:32  Running with dbt=1.12.8
+[0m07:21:33  Registered adapter: duckdb=1.12.0
+[0m07:21:34  Found 9 models, 22 data tests, 532 macros
+[0m07:21:34  
+[0m07:21:34  Concurrency: 2 threads (target='local')
+[0m07:21:34  
+[0m07:21:34  1 of 31 START sql table model main.dim_stations ................................ [RUN]
+[0m07:21:34  2 of 31 START sql view model main.stg_ledger ................................... [RUN]
+[0m07:21:34  2 of 31 OK created sql view model main.stg_ledger .............................. [[32mOK[0m in 0.28s]
+[0m07:21:34  3 of 31 START sql view model main.stg_policies ................................. [RUN]
+[0m07:21:34  1 of 31 OK created sql table model main.dim_stations ........................... [[32mOK 1091[0m in 0.31s]
+[0m07:21:34  4 of 31 START sql view model main.stg_settlements .............................. [RUN]
+[0m07:21:34  3 of 31 OK created sql view model main.stg_policies ............................ [[32mOK[0m in 0.07s]
+[0m07:21:34  5 of 31 START sql view model main.stg_station_year ............................. [RUN]
+[0m07:21:34  4 of 31 OK created sql view model main.stg_settlements ......................... [[32mOK[0m in 0.08s]
+[0m07:21:34  6 of 31 START test between_dim_stations_lat__50__24 ............................ [RUN]
+[0m07:21:34  5 of 31 OK created sql view model main.stg_station_year ........................ [[32mOK[0m in 0.12s]
+[0m07:21:34  6 of 31 PASS between_dim_stations_lat__50__24 .................................. [[32mPASS[0m in 0.10s]
+[0m07:21:34  7 of 31 START test between_dim_stations_lon___66___125 ......................... [RUN]
+[0m07:21:34  8 of 31 START test not_null_dim_stations_region ................................ [RUN]
+[0m07:21:34  8 of 31 PASS not_null_dim_stations_region ...................................... [[32mPASS[0m in 0.04s]
+[0m07:21:34  9 of 31 START test not_null_dim_stations_station ............................... [RUN]
+[0m07:21:34  7 of 31 PASS between_dim_stations_lon___66___125 ............................... [[32mPASS[0m in 0.06s]
+[0m07:21:35  10 of 31 START test unique_dim_stations_station ................................ [RUN]
+[0m07:21:35  9 of 31 PASS not_null_dim_stations_station ..................................... [[32mPASS[0m in 0.05s]
+[0m07:21:35  11 of 31 START test not_null_stg_settlements_policy_id ......................... [RUN]
+[0m07:21:35  10 of 31 PASS unique_dim_stations_station ...................................... [[32mPASS[0m in 0.06s]
+[0m07:21:35  12 of 31 START test relationships_stg_settlements_policy_id__policy_id__ref_stg_policies_  [RUN]
+[0m07:21:35  11 of 31 PASS not_null_stg_settlements_policy_id ............................... [[32mPASS[0m in 0.06s]
+[0m07:21:35  13 of 31 START test unique_stg_settlements_policy_id ........................... [RUN]
+[0m07:21:35  12 of 31 PASS relationships_stg_settlements_policy_id__policy_id__ref_stg_policies_  [[32mPASS[0m in 0.08s]
+[0m07:21:35  14 of 31 START sql table model main.station_quality ............................ [RUN]
+[0m07:21:35  13 of 31 PASS unique_stg_settlements_policy_id ................................. [[32mPASS[0m in 0.05s]
+[0m07:21:35  15 of 31 START sql table model main.fct_policies ............................... [RUN]
+[0m07:21:35  15 of 31 OK created sql table model main.fct_policies .......................... [[32mOK 2315[0m in 0.15s]
+[0m07:21:35  16 of 31 START test accepted_values_fct_policies_outcome__paid__expired__refunded  [RUN]
+[0m07:21:35  14 of 31 OK created sql table model main.station_quality ....................... [[32mOK 40969[0m in 0.20s]
+[0m07:21:35  17 of 31 START test between_fct_policies_rain_probability__1__0 ................ [RUN]
+[0m07:21:35  16 of 31 PASS accepted_values_fct_policies_outcome__paid__expired__refunded .... [[32mPASS[0m in 0.07s]
+[0m07:21:35  17 of 31 PASS between_fct_policies_rain_probability__1__0 ...................... [[32mPASS[0m in 0.03s]
+[0m07:21:35  18 of 31 START test bought_in_time ............................................. [RUN]
+[0m07:21:35  19 of 31 START test money_adds_up .............................................. [RUN]
+[0m07:21:35  18 of 31 PASS bought_in_time ................................................... [[32mPASS[0m in 0.03s]
+[0m07:21:35  20 of 31 START test not_null_fct_policies_policy_id ............................ [RUN]
+[0m07:21:35  19 of 31 PASS money_adds_up .................................................... [[32mPASS[0m in 0.05s]
+[0m07:21:35  21 of 31 START test not_null_fct_policies_station .............................. [RUN]
+[0m07:21:35  20 of 31 PASS not_null_fct_policies_policy_id .................................. [[32mPASS[0m in 0.04s]
+[0m07:21:35  21 of 31 PASS not_null_fct_policies_station .................................... [[32mPASS[0m in 0.03s]
+[0m07:21:35  22 of 31 START test outcome_matches_rain ....................................... [RUN]
+[0m07:21:35  23 of 31 START test relationships_fct_policies_station__station__ref_dim_stations_  [RUN]
+[0m07:21:35  22 of 31 PASS outcome_matches_rain ............................................. [[32mPASS[0m in 0.05s]
+[0m07:21:35  23 of 31 PASS relationships_fct_policies_station__station__ref_dim_stations_ ... [[32mPASS[0m in 0.05s]
+[0m07:21:35  24 of 31 START test unique_fct_policies_policy_id .............................. [RUN]
+[0m07:21:35  25 of 31 START test between_station_quality_days__366__1 ....................... [RUN]
+[0m07:21:35  25 of 31 PASS between_station_quality_days__366__1 ............................. [[32mPASS[0m in 0.05s]
+[0m07:21:35  26 of 31 START test between_station_quality_missing_share__1__0 ................ [RUN]
+[0m07:21:35  24 of 31 PASS unique_fct_policies_policy_id .................................... [[32mPASS[0m in 0.06s]
+[0m07:21:35  27 of 31 START test between_station_quality_wet_share__1__0 .................... [RUN]
+[0m07:21:35  26 of 31 PASS between_station_quality_missing_share__1__0 ...................... [[32mPASS[0m in 0.06s]
+[0m07:21:35  28 of 31 START test not_null_station_quality_station ........................... [RUN]
+[0m07:21:35  27 of 31 PASS between_station_quality_wet_share__1__0 .......................... [[32mPASS[0m in 0.05s]
+[0m07:21:35  29 of 31 START test relationships_station_quality_station__station__ref_dim_stations_  [RUN]
+[0m07:21:35  28 of 31 PASS not_null_station_quality_station ................................. [[32mPASS[0m in 0.07s]
+[0m07:21:35  30 of 31 START sql table model main.model_scores ............................... [RUN]
+[0m07:21:35  29 of 31 PASS relationships_station_quality_station__station__ref_dim_stations_  [[32mPASS[0m in 0.07s]
+[0m07:21:35  31 of 31 START sql table model main.money_by_region_month ...................... [RUN]
+[0m07:21:35  30 of 31 OK created sql table model main.model_scores .......................... [[32mOK 6[0m in 0.10s]
+[0m07:21:35  31 of 31 OK created sql table model main.money_by_region_month ................. [[32mOK 95[0m in 0.09s]
+[0m07:21:35  
+[0m07:21:35  Finished running 5 table models, 22 data tests, 4 view models in 0 hours 0 minutes and 1.67 seconds (1.67s).
+[0m07:21:35  
+[0m07:21:35  [32mCompleted successfully[0m
+[0m07:21:35  
+[0m07:21:35  Done. PASS=31 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=31

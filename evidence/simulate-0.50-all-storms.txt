@@ -1,0 +1,171 @@
+# command:  ~/.venvs/rain-check/bin/python spark/simulate.py --engine single --threshold 0.50 --portfolios 50 --years 20000 --out data/sim/survival_0.50.json
+# date:     2026-12-27T00:48:02+05:45
+# code:     uncommitted, source sha256 7fbcbfa1d4716325
+# hardware: Apple M4, 10 threads shared with other jobs, load 11.99
+
+{
+ "engine": "single",
+ "cores": 1,
+ "threshold": "0.50",
+ "portfolios": 50,
+ "years_each": 20000,
+ "simulated_years": 4000000,
+ "seconds": 69.8,
+ "strategies": {
+  "average": {
+   "label": "Historical average, storms ignored",
+   "mean_policies": 4446,
+   "worst_portfolio_failure_rate": 0.0671,
+   "survival_rate": 0.95455,
+   "survival_rate_range": [
+    0.95168,
+    0.95732
+   ],
+   "survival_old_storms": 0.94153,
+   "survival_old_storms_range": [
+    0.93722,
+    0.94566
+   ],
+   "survival_equal_capital": 0.91176,
+   "survival_equal_capital_range": [
+    0.90934,
+    0.91432
+   ],
+   "capital_per_premium": 0.11392,
+   "capital_per_premium_range": [
+    0.11326,
+    0.11456
+   ],
+   "profit_per_capital": 0.4029,
+   "profit_per_capital_range": [
+    0.3852,
+    0.4216
+   ],
+   "mean_capital_dollars": 300287,
+   "mean_premium_dollars": 2636037,
+   "mean_profit_dollars": 120984,
+   "mean_exposure_dollars": 29804180,
+   "mean_worst_day_median_dollars": 99712,
+   "mean_worst_day_995_dollars": 172600
+  },
+  "limits": {
+   "label": "Rain model, storms counted, limits",
+   "mean_policies": 3898,
+   "worst_portfolio_failure_rate": 0.0071,
+   "survival_rate": 0.99477,
+   "survival_rate_range": [
+    0.99457,
+    0.99497
+   ],
+   "survival_old_storms": 0.99473,
+   "survival_old_storms_range": [
+    0.99421,
+    0.99525
+   ],
+   "survival_equal_capital": 0.9566,
+   "survival_equal_capital_range": [
+    0.95546,
+    0.95771
+   ],
+   "capital_per_premium": 0.17102,
+   "capital_per_premium_range": [
+    0.16818,
+    0.1741
+   ],
+   "profit_per_capital": 0.42982,
+   "profit_per_capital_range": [
+    0.41156,
+    0.44685
+   ],
+   "mean_capital_dollars": 419004,
+   "mean_premium_dollars": 2450003,
+   "mean_profit_dollars": 180097,
+   "mean_exposure_dollars": 26114669,
+   "mean_worst_day_median_dollars": 92178,
+   "mean_worst_day_995_dollars": 158385
+  },
+  "model": {
+   "label": "Rain model, storms ignored",
+   "mean_policies": 3952,
+   "worst_portfolio_failure_rate": 0.0896,
+   "survival_rate": 0.9454,
+   "survival_rate_range": [
+    0.94195,
+    0.94846
+   ],
+   "survival_old_storms": 0.94577,
+   "survival_old_storms_range": [
+    0.94144,
+    0.94968
+   ],
+   "survival_equal_capital": 0.94622,
+   "survival_equal_capital_range": [
+    0.94452,
+    0.94775
+   ],
+   "capital_per_premium": 0.0855,
+   "capital_per_premium_range": [
+    0.08477,
+    0.08619
+   ],
+   "profit_per_capital": 0.75652,
+   "profit_per_capital_range": [
+    0.73104,
+    0.78038
+   ],
+   "mean_capital_dollars": 209658,
+   "mean_premium_dollars": 2452039,
+   "mean_profit_dollars": 158610,
+   "mean_exposure_dollars": 26491110,
+   "mean_worst_day_median_dollars": 93036,
+   "mean_worst_day_995_dollars": 160725
+  },
+  "storms": {
+   "label": "Rain model, storms counted",
+   "mean_policies": 3898,
+   "worst_portfolio_failure_rate": 0.0071,
+   "survival_rate": 0.99476,
+   "survival_rate_range": [
+    0.99457,
+    0.99496
+   ],
+   "survival_old_storms": 0.99471,
+   "survival_old_storms_range": [
+    0.9942,
+    0.99523
+   ],
+   "survival_equal_capital": 0.95624,
+   "survival_equal_capital_range": [
+    0.9551,
+    0.95739
+   ],
+   "capital_per_premium": 0.17143,
+   "capital_per_premium_range": [
+    0.16856,
+    0.17456
+   ],
+   "profit_per_capital": 0.42742,
+   "profit_per_capital_range": [
+    0.40912,
+    0.44454
+   ],
+   "mean_capital_dollars": 420143,
+   "mean_premium_dollars": 2450754,
+   "mean_profit_dollars": 179577,
+   "mean_exposure_dollars": 26125587,
+   "mean_worst_day_median_dollars": 92433,
+   "mean_worst_day_995_dollars": 159552
+  }
+ },
+ "limits_against_storms": {
+  "capital_per_premium_saving": 0.00241,
+  "range": [
+   0.00093,
+   0.00414
+  ],
+  "survival_lost": -1e-05,
+  "premium_given_up": 0.00031,
+  "profit_given_up": -0.00289,
+  "limits_help": false
+ }
+}

@@ -1,0 +1,16 @@
+# What the API, the pages' data, the plain-Python simulation, the replay and pytest need. No Spark, dbt, Airflow or R.
+# Versions come from requirements.txt. Works with Python 3.12 to 3.14.
+-c requirements.txt
+fastapi
+uvicorn
+duckdb
+numpy
+pandas
+pyarrow
+pyyaml
+mlflow-skinny     # model page: version history
+sqlalchemy        # MLflow's SQLite store
+alembic
+pytest
+httpx             # tests of the API
+jinja2            # tests of the AWS files

@@ -1,0 +1,46 @@
+# command:  scripts/r.sh Rscript --no-site-file R/walk_forward.R 1985 2025
+# date:     2026-12-22T21:31:56+00:00
+# code:     uncommitted, source sha256 16f15285efc46a68
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 4.75
+
+1985 421 stations
+1986 415 stations
+1987 414 stations
+1988 412 stations
+1989 419 stations
+1990 411 stations
+1991 413 stations
+1992 415 stations
+1993 416 stations
+1994 415 stations
+1995 405 stations
+1996 392 stations
+1997 383 stations
+1998 376 stations
+1999 371 stations
+2000 380 stations
+2001 377 stations
+2002 399 stations
+2003 405 stations
+2004 396 stations
+2005 395 stations
+2006 402 stations
+2007 386 stations
+2008 402 stations
+2009 723 stations
+2010 772 stations
+2011 810 stations
+2012 814 stations
+2013 843 stations
+2014 850 stations
+2015 872 stations
+2016 897 stations
+2017 910 stations
+2018 941 stations
+2019 949 stations
+2020 941 stations
+2021 942 stations
+2022 963 stations
+2023 969 stations
+2024 976 stations
+2025 963 stations

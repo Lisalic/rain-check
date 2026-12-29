@@ -1,0 +1,11 @@
+# command:  .venv/bin/python scripts/storm-share.py 40
+# date:     2026-12-24T07:19:48+00:00
+# code:     uncommitted, source sha256 f68ba031a2b1203a
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 9.30
+
+40 simulated portfolios, 20000 simulated years each
+                              survival      capital     low    high
+capital sized with                                                 
+coins, model's probabilities    0.9086  223108.5061  0.9053  0.9121
+coins, counted frequencies      0.9282  274626.8912  0.9254  0.9311
+whole storms                    0.9890  607425.2007  0.9884  0.9897

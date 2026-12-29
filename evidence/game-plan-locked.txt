@@ -1,0 +1,2 @@
+b1359000ee178d2107398cf57687e5bae95567b4  docs/decisions/012-pricing-game.md
+ccc7cd85aa2f8b041f7cd5777f1ca3636a1ca391  scripts/game-balance.py

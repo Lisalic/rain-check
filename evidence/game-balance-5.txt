@@ -1,0 +1,80 @@
+rules {'greed': 0.9, 'spread': 0.5, 'wide': 1.9, 'dry': 0.03, 'wet': 0.45, 'quota': 5.0}
+dealt in 15 s. Customers the model does not get: 55%
+player                               setting  beats model    profit     model  customers
+passer                                  0.00         0.0%         0     9,147        0.0
+one rule                           2.96 5.84         6.5%    -4,005     9,147        3.9
+range follower                     0.25 0.62        20.9%   -15,891     9,147        6.2
+both                          0.50 1.00 9.18        29.4%       696     9,147        5.5
+range, only if cheap         0.50 1.00 11.51        28.8%      -923     9,147        5.7
+range, only if dear           0.25 0.62 1.50        19.8%   -16,664     9,147        6.2
+season rule                  1.00 8.20 22.71        28.5%      -531     9,147        5.7
+careful clerk                 0.38 1.00 1.05        55.6%    16,398     9,147        5.9
+clerk without calls           0.50 1.00 1.10        54.6%    14,721     9,147        6.2
+sloppy clerk (30% error)      0.50 1.00 1.05        52.2%    15,263     9,147        5.9
+expert                        0.50 1.00 1.10        60.0%    16,165     9,147        6.5
+MISS 1 best trick (both) beats the model in at most 25%, and earns less: 29.4%, 696 against 9,147
+PASS 2 careful clerk 45 to 65%: 55.6%
+MISS 3 expert at least 65%: 60.0%
+PASS 4 clerk above best trick on the same deals, at least 75%: 78.6%
+PASS 5 ten years separate them better than one: 78.6% against 65.6%
+
+rules {'greed': 0.95, 'spread': 0.5, 'wide': 1.9, 'dry': 0.03, 'wet': 0.45, 'quota': 5.0}
+dealt in 15 s. Customers the model does not get: 59%
+player                               setting  beats model    profit     model  customers
+passer                                  0.00         0.0%         0     8,266        0.0
+one rule                           2.96 5.84         4.5%    -5,707     8,266        3.7
+range follower                     0.38 0.62        17.1%   -22,211     8,266        6.2
+both                          0.50 1.00 9.18        23.4%    -3,029     8,266        5.3
+range, only if cheap         0.62 1.00 11.51        21.7%    -5,649     8,266        5.5
+range, only if dear           0.38 0.62 1.50        16.0%   -22,812     8,266        6.2
+season rule                 1.00 11.51 16.17        23.3%    -6,990     8,266        6.0
+careful clerk                 0.50 1.00 1.10        49.9%    12,941     8,266        5.9
+clerk without calls           0.50 1.00 1.10        48.1%    11,931     8,266        5.8
+sloppy clerk (30% error)      0.50 1.00 1.10        45.6%    11,161     8,266        5.8
+expert                        0.50 1.00 1.05        54.1%    15,315     8,266        5.8
+PASS 1 best trick (both) beats the model in at most 25%, and earns less: 23.4%, -3,029 against 8,266
+PASS 2 careful clerk 45 to 65%: 49.9%
+MISS 3 expert at least 65%: 54.1%
+PASS 4 clerk above best trick on the same deals, at least 75%: 79.1%
+PASS 5 ten years separate them better than one: 79.1% against 65.3%
+
+rules {'greed': 1.0, 'spread': 0.4, 'wide': 1.9, 'dry': 0.03, 'wet': 0.45, 'quota': 4.0}
+dealt in 15 s. Customers the model does not get: 65%
+player                               setting  beats model    profit     model  customers
+passer                                  0.00         0.0%         0     6,663        0.0
+one rule                           2.96 4.65         5.1%    -1,145     6,663        2.7
+range follower                     0.25 0.50        17.1%   -16,072     6,663        5.0
+both                          0.50 1.00 7.32        18.7%    -4,477     6,663        4.4
+range, only if cheap          0.50 1.00 9.18        18.1%    -6,425     6,663        4.6
+range, only if dear           0.25 0.50 1.50        16.8%   -16,221     6,663        5.0
+season rule                  1.00 5.84 31.89        18.2%    -8,825     6,663        4.8
+careful clerk                 0.50 1.00 1.05        45.0%     7,828     6,663        5.3
+clerk without calls           0.50 1.00 1.05        42.4%     6,467     6,663        5.2
+sloppy clerk (30% error)      0.50 1.00 1.00        41.2%     7,198     6,663        4.8
+expert                        0.50 1.00 1.05        48.9%     8,817     6,663        5.5
+PASS 1 best trick (both) beats the model in at most 25%, and earns less: 18.7%, -4,477 against 6,663
+MISS 2 careful clerk 45 to 65%: 45.0%
+MISS 3 expert at least 65%: 48.9%
+PASS 4 clerk above best trick on the same deals, at least 75%: 75.8%
+PASS 5 ten years separate them better than one: 75.8% against 62.6%
+
+rules {'greed': 1.0, 'spread': 0.5, 'wide': 1.9, 'dry': 0.03, 'wet': 0.45, 'quota': 4.0}
+dealt in 15 s. Customers the model does not get: 63%
+player                               setting  beats model    profit     model  customers
+passer                                  0.00         0.0%         0     7,339        0.0
+one rule                           2.96 5.84         7.9%    -7,076     7,339        3.5
+range follower                     0.25 0.50        16.1%   -20,354     7,339        5.0
+both                          0.50 1.00 7.32        24.1%    -1,077     7,339        4.3
+range, only if cheap          0.50 1.00 9.18        23.2%    -3,157     7,339        4.6
+range, only if dear           0.25 0.50 1.50        15.4%   -20,781     7,339        5.0
+season rule                  1.00 8.20 11.51        24.1%    -2,787     7,339        4.5
+careful clerk                 0.50 1.00 1.00        53.3%    13,138     7,339        4.8
+clerk without calls           0.50 1.00 1.05        50.0%    10,814     7,339        5.1
+sloppy clerk (30% error)      0.50 1.00 1.00        49.6%    11,374     7,339        4.8
+expert                        0.50 1.00 1.05        56.7%    12,988     7,339        5.4
+PASS 1 best trick (both) beats the model in at most 25%, and earns less: 24.1%, -1,077 against 7,339
+PASS 2 careful clerk 45 to 65%: 53.3%
+MISS 3 expert at least 65%: 56.7%
+PASS 4 clerk above best trick on the same deals, at least 75%: 79.7%
+PASS 5 ten years separate them better than one: 79.7% against 64.5%
+

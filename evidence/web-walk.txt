@@ -1,0 +1,154 @@
+$ node web/scripts/walk.mjs   # production build, Mon Dec 28 17:17:40 +0545 2026, Apple M4, headless Chrome, copy of the data
+ok   storms: 99.46% 
+ok   storms: Target 99.5%, missed 
+ok   storms: 89, all years 
+ok   storms: 5.4, left-out years 
+ok   game: a shift starts with a way to win 
+ok   / at 390 light: no sideways scroll 
+ok   / at 768 light: no sideways scroll 
+ok   / at 320 light: no sideways scroll 
+ok   / at 1440 dark: no sideways scroll 
+ok   / at 390 dark: no sideways scroll 
+ok   game: the contract shows its terms 
+ok   map: a price is there on opening 
+ok   map: station and chance are named 
+ok   game: an empty offer says so 
+ok   header says it is a simulation 
+ok   map: the parts add up to the price 
+ok   game: an empty offer is refused 
+ok   storms: 91.13% 
+ok   storms: Older reserves, not rerun 
+ok   storms: Sizing storms included 
+ok   every test of limits is there 
+ok   game: the weather office answers 
+ok   years: heading 
+ok   /map at 320 light: no sideways scroll 
+ok   game: plus raises the offer 
+ok   years: the five failures are marked 
+ok   game: it says how much rain an offer can take 
+ok   years: five and none 
+ok   keyboard: place 
+ok   /map at 390 light: no sideways scroll 
+ok   /map at 1440 dark: no sideways scroll 
+ok   /map at 390 dark: no sideways scroll 
+ok   /map at 768 light: no sideways scroll 
+ok   keyboard: typing finds a place 
+ok   map: more rain needed, lower price: 2919 > 1939 > 1249 
+ok   keyboard: date 
+ok   keyboard: focus returns to the date 
+ok   keyboard: Escape closes the calendar 
+ok   keyboard: the map is next 
+ok   map: double the amount, double the price 
+ok   years: the rain amount changes them 
+ok   keyboard: the pin moves the price 
+ok   /data at 390 light: no sideways scroll 
+ok   /data at 320 light: no sideways scroll 
+ok   keyboard: rain amount 
+ok   keyboard: buys 
+ok   reduced motion: nothing animates 
+ok   map: the list moves the pin and the price 
+ok   years: they play 
+ok   map: painted 
+ok   /data at 1440 dark: no sideways scroll 
+ok   /data at 768 light: no sideways scroll 
+ok   years: a year reads out 
+ok   game: the counter ends at 2, yellow 
+ok   game: contract 1 tells what the service says (No contract) 
+ok   /data#years at 390 light: no sideways scroll 
+ok   map: the slider changes the date and the picture 
+ok   /data#years at 320 light: no sideways scroll 
+ok   book: heading 
+ok   game: a second offer must be higher 
+ok   book: $2,271,357 
+ok   book: $2,309,682 
+ok   book: $4,131,902 
+ok   book: $66,779 
+ok   book: a month reads out 
+ok   /data#years at 1440 dark: no sideways scroll 
+ok   /data#years at 768 light: no sideways scroll 
+ok   /data at 390 dark: no sideways scroll 
+ok   /data#book at 390 light: no sideways scroll 
+ok   /data#book at 320 light: no sideways scroll 
+ok   map: the calendar moves the slider 
+ok   /data#book at 1440 dark: no sideways scroll 
+ok   /data#book at 768 light: no sideways scroll 
+ok   /data#years at 390 dark: no sideways scroll 
+ok   map: a click prices that point 
+ok   /data#book at 390 dark: no sideways scroll 
+ok   keyboard: chart reads out 
+ok   /data#odds at 390 light: no sideways scroll 
+ok   odds: heading 
+ok   odds: 105 
+ok   odds: 1.07% 
+ok   odds: 0.21% 
+ok   odds: 0.79% 
+ok   map: the year plays and stops 
+ok   /data#odds at 320 light: no sideways scroll 
+ok   /data#odds at 1440 dark: no sideways scroll 
+ok   /data#odds at 768 light: no sideways scroll 
+ok   /data#odds at 390 dark: no sideways scroll 
+ok   map: a policy is booked 
+ok   /info at 390 light: no sideways scroll 
+ok   info: 1,013 
+ok   info: 1.07% 
+ok   info: 99.46% 
+ok   info: 1997, 2003, 2009, 2018, 2023 
+ok   info: 25% more often 
+ok   info: 28% less often 
+ok   info: Rejected 
+ok   info leads to the years 
+ok   old address /quote leads to /map 
+ok   /info at 320 light: no sideways scroll 
+ok   old address /insurer leads to /data 
+ok   old address /replay leads to /data#years 
+ok   /info at 1440 dark: no sideways scroll 
+ok   old address /model leads to /info 
+ok   /info at 768 light: no sideways scroll 
+ok   /info at 390 dark: no sideways scroll 
+ok   map: refuses too large an amount 
+ok   calendar fits at 390 
+ok   game: the counter ends at 19, yellow 
+ok   game: contract 2 tells what the service says (No contract) 
+ok   calendar fits at 320 
+ok   calendar fits at 1440 
+ok   map: refuses an empty amount 
+ok   calendar fits at 768 
+ok   calendar fits at 390 
+ok   map: refuses a place far from any station 
+ok   map: a link opens a place 
+ok   game: the counter ends at 19, yellow 
+ok   game: contract 3 tells what the service says (No contract) 
+ok   game: the years play 
+ok   game: the counter ends at 1, limit 1, yellow 
+ok   game: contract 4 tells what the service says (+$6,000) 
+ok   game: the counter ends at 4, yellow 
+ok   game: contract 5 tells what the service says (No contract) 
+ok   game: leaving and returning keeps the shift 
+ok   game: skip shows the result 
+ok   game: the counter ends at 4, limit 2, red 
+ok   game: contract 6 tells what the service says (−$11,429) 
+ok   game: the counter ends at 7, yellow 
+ok   game: contract 7 tells what the service says (No contract) 
+ok   game: the counter ends at 15, limit 9, red 
+ok   game: contract 8 tells what the service says (−$5,929) 
+ok   game: the counter ends at 10, limit 33, yellow 
+ok   game: contract 9 tells what the service says (+$9,143) 
+ok   game: the counter ends at 1, limit 3, yellow 
+ok   game: contract 10 tells what the service says (+$8,000) 
+ok   game: totals add up ($5,785 and $27,843) 
+ok   game: the verdict follows the rules (The model wins) 
+ok   game: ten contracts in the list 
+ok   game: the same ten come again 
+ok   game: keyboard reaches the offer 
+ok   game: reduced motion shows the result at once 
+ok   game: a contract fits a phone 
+ok   / says when the service is down 
+ok   /map says when the service is down 
+ok   /data says when the service is down 
+ok   /data#years says when the service is down 
+ok   /data#book says when the service is down 
+ok   /data#odds says when the service is down 
+ok   /info says when the service is down 
+ok   no requests to other servers 
+ok   no script errors 
+every check passed

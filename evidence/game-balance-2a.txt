@@ -1,0 +1,19 @@
+rules {'greed': 1.0, 'spread': 0.5, 'wide': 1.9}
+dealt in 10 s. Customers nobody gets if the player passes: 62%
+player                               setting  beats model    profit     model  customers
+passer                                  0.00         0.0%         0     7,280        0.0
+one rule                           2.96 3.71        42.5%     5,914     4,178        2.0
+range follower                     0.25 0.50        32.9%   -21,547     3,613        5.0
+both                          0.50 1.00 4.65        50.4%     7,927     3,270        2.9
+range, only if cheap          0.50 1.00 5.84        48.9%     6,658     2,991        3.2
+range, only if dear           0.12 0.38 1.50        33.1%   -15,796     4,739        3.7
+season rule                   1.00 5.84 5.84        48.9%     6,658     2,991        3.2
+careful clerk                 0.38 1.00 0.85        70.2%    14,895       927        3.9
+clerk without calls           0.50 1.00 0.80        68.3%    14,479     1,611        3.5
+sloppy clerk (30% error)      0.50 1.00 0.85        66.6%    13,359     1,192        3.9
+expert                        0.50 1.00 0.85        72.1%    16,060       662        3.7
+MISS 1 best trick (both) beats the model in at most 25%, and earns less: 50.4%, 7,927 against 3,270
+MISS 2 careful clerk 45 to 65%: 70.2%
+PASS 3 expert at least 65%: 72.1%
+MISS 4 clerk above best trick on the same deals, at least 75%: 64.0%
+MISS 5 ten years separate them better than one: 64.0% against 66.2%

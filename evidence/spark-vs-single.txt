@@ -1,0 +1,11 @@
+# command:  scripts/bench-spark.sh
+# date:     2026-12-24T02:21:30+00:00
+# code:     uncommitted, source sha256 fc1f34b90c26c18b
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 5.59
+
+portfolios=4 engine=single  "seconds": 13.3,
+portfolios=4 engine=spark  "seconds": 9.7,
+portfolios=16 engine=single  "seconds": 44.1,
+portfolios=16 engine=spark  "seconds": 28.3,
+portfolios=64 engine=single  "seconds": 175.6,
+portfolios=64 engine=spark  "seconds": 95.3,

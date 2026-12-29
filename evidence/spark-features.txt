@@ -1,0 +1,7 @@
+# command:  scripts/spark.sh spark/features.py
+# date:     2026-12-22T21:24:11+00:00
+# code:     uncommitted, source sha256 452b54d54444f4d6
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 3.44
+
+WARNING: Using incubator modules: jdk.incubator.vector
+{"years": "1970-2026", "station_years": 843162, "settlement_rows": 17183797, "bins": 3465783, "seconds": 100.4}

@@ -1,0 +1,24 @@
+# command:  .venv/bin/python -m raincheck.registry check m-2026-12
+# date:     2026-12-24T07:21:36+00:00
+# code:     uncommitted, source sha256 9a4d38f5308db9a5
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 13.09
+
+{
+ "run_id": "m-2026-12",
+ "failed": [],
+ "own_complete": 1.0,
+ "own_days": 683970.0,
+ "own_brier": 0.12253995816477799,
+ "own_ratio": 0.9340804114847863,
+ "own_brier_constant": 0.12819647932084763,
+ "own_complete_0.25": 1.0,
+ "own_days_0.25": 683970.0,
+ "own_brier_0.25": 0.0832239189398624,
+ "own_ratio_0.25": 0.9258510295015089,
+ "own_brier_constant_0.25": 0.08621513968344743,
+ "own_complete_0.50": 1.0,
+ "own_days_0.50": 683970.0,
+ "own_brier_0.50": 0.0494708170953731,
+ "own_ratio_0.50": 0.9199653468048782,
+ "own_brier_constant_0.50": 0.05075080656532291
+}

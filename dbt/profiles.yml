@@ -1,0 +1,6 @@
+raincheck:
+  target: local
+  outputs:
+    local: { type: duckdb, path: "{{ env_var('RAINCHECK_DUCKDB') }}", threads: 2, settings: { memory_limit: 700MB } }
+    # The same models on Athena, never run there yet (docs/aws-runbook.md). Needs: pip install dbt-athena
+    aws: { type: athena, s3_staging_dir: "{{ env_var('ATHENA_STAGING', '') }}", s3_data_dir: "{{ env_var('ATHENA_DATA_DIR', '') }}", region_name: "{{ env_var('AWS_REGION', 'us-east-1') }}", database: awsdatacatalog, schema: raincheck, work_group: raincheck, threads: 4 }

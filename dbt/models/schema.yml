@@ -1,0 +1,29 @@
+version: 2
+models:
+  - name: dim_stations
+    description: Airport-type stations that can settle a policy
+    columns:
+      - { name: station, data_tests: [unique, not_null] }
+      - { name: region, data_tests: [not_null] }
+      - { name: lat, data_tests: [{ between: { arguments: { low: 24, high: 50 } } }] }
+      - { name: lon, data_tests: [{ between: { arguments: { low: -125, high: -66 } } }] }
+  - name: station_quality
+    description: Days reported and wet share per station and year
+    columns:
+      - { name: station, data_tests: [not_null, { relationships: { arguments: { to: ref('dim_stations'), field: station } } }] }
+      - { name: days, data_tests: [{ between: { arguments: { low: 1, high: 366 } } }] }
+      - { name: wet_share, data_tests: [{ between: { arguments: { low: 0, high: 1 } } }] }
+      - { name: missing_share, data_tests: [{ between: { arguments: { low: 0, high: 1 } } }] }
+  - name: fct_policies
+    description: One row per policy with its outcome and money
+    columns:
+      - { name: policy_id, data_tests: [unique, not_null] }
+      - { name: station, data_tests: [not_null, { relationships: { arguments: { to: ref('dim_stations'), field: station } } }] }
+      - { name: rain_probability, data_tests: [{ between: { arguments: { low: 0, high: 1 } } }] }
+      - { name: outcome, data_tests: [{ accepted_values: { arguments: { values: [paid, expired, refunded] } } }] }
+  - name: stg_settlements
+    columns: [{ name: policy_id, data_tests: [unique, not_null, { relationships: { arguments: { to: ref('stg_policies'), field: policy_id } } }] }]
+  - name: money_by_region_month
+    description: Money per region and month of the event
+  - name: model_scores
+    description: Calibration on insured days

@@ -1,0 +1,1604 @@
+# command:  scripts/spark.sh spark/to_parquet.py
+# date:     2026-12-22T20:34:55+00:00
+# code:     uncommitted, source sha256 a6a550e18d3087fd
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 7.45
+
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/22 20:34:59 INFO SparkContext: Running Spark version 4.0.1
+26/12/22 20:34:59 INFO SparkContext: OS info Linux, 7.0.0-48-generic, amd64
+26/12/22 20:34:59 INFO SparkContext: Java version 21.0.13.1
+26/12/22 20:34:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/22 20:34:59 INFO ResourceUtils: ==============================================================
+26/12/22 20:34:59 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/22 20:34:59 INFO ResourceUtils: ==============================================================
+26/12/22 20:34:59 INFO SparkContext: Submitted application: raincheck-to-parquet
+26/12/22 20:34:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/22 20:34:59 INFO ResourceProfile: Limiting resource is cpu
+26/12/22 20:34:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/22 20:34:59 INFO SecurityManager: Changing view acls to: sam
+26/12/22 20:34:59 INFO SecurityManager: Changing modify acls to: sam
+26/12/22 20:34:59 INFO SecurityManager: Changing view acls groups to: sam
+26/12/22 20:34:59 INFO SecurityManager: Changing modify acls groups to: sam
+26/12/22 20:34:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: sam groups with view permissions: EMPTY; users with modify permissions: sam; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/22 20:35:00 INFO Utils: Successfully started service 'sparkDriver' on port 45939.
+26/12/22 20:35:00 INFO SparkEnv: Registering MapOutputTracker
+26/12/22 20:35:00 INFO SparkEnv: Registering BlockManagerMaster
+26/12/22 20:35:00 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/22 20:35:00 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/22 20:35:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/22 20:35:00 INFO DiskBlockManager: Created local directory at /home/sam/winter/rain-check/data/tmp/blockmgr-4e14ba7e-542e-46cf-9692-f6954e119d41
+26/12/22 20:35:00 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/22 20:35:00 INFO SecurityManager: Changing view acls to: sam
+26/12/22 20:35:00 INFO SecurityManager: Changing modify acls to: sam
+26/12/22 20:35:00 INFO SecurityManager: Changing view acls groups to: sam
+26/12/22 20:35:00 INFO SecurityManager: Changing modify acls groups to: sam
+26/12/22 20:35:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: sam groups with view permissions: EMPTY; users with modify permissions: sam; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/22 20:35:00 INFO Executor: Starting executor ID driver on host localhost
+26/12/22 20:35:00 INFO Executor: OS info Linux, 7.0.0-48-generic, amd64
+26/12/22 20:35:00 INFO Executor: Java version 21.0.13.1
+26/12/22 20:35:00 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/22 20:35:00 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5ac12f35 for default.
+26/12/22 20:35:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 32993.
+26/12/22 20:35:01 INFO NettyBlockTransferService: Server created on localhost:32993
+26/12/22 20:35:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/22 20:35:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 32993, None)
+26/12/22 20:35:01 INFO BlockManagerMasterEndpoint: Registering block manager localhost:32993 with 480.0 MiB RAM, BlockManagerId(driver, localhost, 32993, None)
+26/12/22 20:35:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 32993, None)
+26/12/22 20:35:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 32993, None)
+26/12/22 20:35:04 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/22 20:35:04 INFO SharedState: Warehouse path is 'file:/home/sam/winter/rain-check/spark-warehouse'.
+26/12/22 20:35:05 INFO HadoopFSUtils: Listing leaf files and directories in parallel under56 paths. The first several paths are: file:/home/sam/winter/rain-check/data/raw/us_prcp_1970.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1971.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1972.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1973.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1974.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1975.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1976.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1977.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1978.csv.gz, file:/home/sam/winter/rain-check/data/raw/us_prcp_1979.csv.gz.
+26/12/22 20:35:05 INFO SparkContext: Starting job: csv at NativeMethodAccessorImpl.java:0
+26/12/22 20:35:05 INFO DAGScheduler: Got job 0 (csv at NativeMethodAccessorImpl.java:0) with 56 output partitions
+26/12/22 20:35:05 INFO DAGScheduler: Final stage: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0)
+26/12/22 20:35:05 INFO DAGScheduler: Parents of final stage: List()
+26/12/22 20:35:05 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:35:05 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at csv at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/22 20:35:05 INFO MemoryStore: MemoryStore started with capacity 480.0 MiB
+26/12/22 20:35:05 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 114.3 KiB, free 479.9 MiB)
+26/12/22 20:35:05 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 41.0 KiB, free 479.8 MiB)
+26/12/22 20:35:05 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:35:05 INFO DAGScheduler: Submitting 56 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at csv at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/22 20:35:05 INFO TaskSchedulerImpl: Adding task set 0.0 with 56 tasks resource profile 0
+26/12/22 20:35:05 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (localhost,executor driver, partition 0, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:05 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (localhost,executor driver, partition 1, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:05 INFO Executor: Running task 1.0 in stage 0.0 (TID 1)
+26/12/22 20:35:05 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+26/12/22 20:35:06 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO Executor: Finished task 1.0 in stage 0.0 (TID 1). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (localhost,executor driver, partition 2, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 2.0 in stage 0.0 (TID 2)
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (localhost,executor driver, partition 3, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 3.0 in stage 0.0 (TID 3)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 258 ms on localhost (executor driver) (1/56)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 291 ms on localhost (executor driver) (2/56)
+26/12/22 20:35:06 INFO Executor: Finished task 3.0 in stage 0.0 (TID 3). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (localhost,executor driver, partition 4, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 4.0 in stage 0.0 (TID 4)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 47 ms on localhost (executor driver) (3/56)
+26/12/22 20:35:06 INFO Executor: Finished task 2.0 in stage 0.0 (TID 2). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (localhost,executor driver, partition 5, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 5.0 in stage 0.0 (TID 5)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 60 ms on localhost (executor driver) (4/56)
+26/12/22 20:35:06 INFO Executor: Finished task 4.0 in stage 0.0 (TID 4). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (localhost,executor driver, partition 6, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 6.0 in stage 0.0 (TID 6)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 48 ms on localhost (executor driver) (5/56)
+26/12/22 20:35:06 INFO Executor: Finished task 5.0 in stage 0.0 (TID 5). 2883 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (localhost,executor driver, partition 7, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 7.0 in stage 0.0 (TID 7)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 66 ms on localhost (executor driver) (6/56)
+26/12/22 20:35:06 INFO Executor: Finished task 6.0 in stage 0.0 (TID 6). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (localhost,executor driver, partition 8, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 8.0 in stage 0.0 (TID 8)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 69 ms on localhost (executor driver) (7/56)
+26/12/22 20:35:06 INFO Executor: Finished task 7.0 in stage 0.0 (TID 7). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (localhost,executor driver, partition 9, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 9.0 in stage 0.0 (TID 9)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 46 ms on localhost (executor driver) (8/56)
+26/12/22 20:35:06 INFO Executor: Finished task 8.0 in stage 0.0 (TID 8). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 10.0 in stage 0.0 (TID 10) (localhost,executor driver, partition 10, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 10.0 in stage 0.0 (TID 10)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 29 ms on localhost (executor driver) (9/56)
+26/12/22 20:35:06 INFO Executor: Finished task 9.0 in stage 0.0 (TID 9). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 11.0 in stage 0.0 (TID 11) (localhost,executor driver, partition 11, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 11.0 in stage 0.0 (TID 11)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 38 ms on localhost (executor driver) (10/56)
+26/12/22 20:35:06 INFO Executor: Finished task 10.0 in stage 0.0 (TID 10). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 12.0 in stage 0.0 (TID 12) (localhost,executor driver, partition 12, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 12.0 in stage 0.0 (TID 12)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 10.0 in stage 0.0 (TID 10) in 24 ms on localhost (executor driver) (11/56)
+26/12/22 20:35:06 INFO Executor: Finished task 12.0 in stage 0.0 (TID 12). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO Executor: Finished task 11.0 in stage 0.0 (TID 11). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 13.0 in stage 0.0 (TID 13) (localhost,executor driver, partition 13, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 13.0 in stage 0.0 (TID 13)
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 14.0 in stage 0.0 (TID 14) (localhost,executor driver, partition 14, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 12.0 in stage 0.0 (TID 12) in 27 ms on localhost (executor driver) (12/56)
+26/12/22 20:35:06 INFO Executor: Running task 14.0 in stage 0.0 (TID 14)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 11.0 in stage 0.0 (TID 11) in 35 ms on localhost (executor driver) (13/56)
+26/12/22 20:35:06 INFO Executor: Finished task 14.0 in stage 0.0 (TID 14). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 15.0 in stage 0.0 (TID 15) (localhost,executor driver, partition 15, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 15.0 in stage 0.0 (TID 15)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 14.0 in stage 0.0 (TID 14) in 31 ms on localhost (executor driver) (14/56)
+26/12/22 20:35:06 INFO Executor: Finished task 13.0 in stage 0.0 (TID 13). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 16.0 in stage 0.0 (TID 16) (localhost,executor driver, partition 16, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 16.0 in stage 0.0 (TID 16)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 13.0 in stage 0.0 (TID 13) in 41 ms on localhost (executor driver) (15/56)
+26/12/22 20:35:06 INFO Executor: Finished task 15.0 in stage 0.0 (TID 15). 2883 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 17.0 in stage 0.0 (TID 17) (localhost,executor driver, partition 17, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 17.0 in stage 0.0 (TID 17)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 15.0 in stage 0.0 (TID 15) in 39 ms on localhost (executor driver) (16/56)
+26/12/22 20:35:06 INFO Executor: Finished task 16.0 in stage 0.0 (TID 16). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 18.0 in stage 0.0 (TID 18) (localhost,executor driver, partition 18, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 18.0 in stage 0.0 (TID 18)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 16.0 in stage 0.0 (TID 16) in 43 ms on localhost (executor driver) (17/56)
+26/12/22 20:35:06 INFO Executor: Finished task 17.0 in stage 0.0 (TID 17). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 19.0 in stage 0.0 (TID 19) (localhost,executor driver, partition 19, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 19.0 in stage 0.0 (TID 19)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 17.0 in stage 0.0 (TID 17) in 48 ms on localhost (executor driver) (18/56)
+26/12/22 20:35:06 INFO Executor: Finished task 18.0 in stage 0.0 (TID 18). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 20.0 in stage 0.0 (TID 20) (localhost,executor driver, partition 20, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 20.0 in stage 0.0 (TID 20)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 18.0 in stage 0.0 (TID 18) in 48 ms on localhost (executor driver) (19/56)
+26/12/22 20:35:06 INFO Executor: Finished task 19.0 in stage 0.0 (TID 19). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 21.0 in stage 0.0 (TID 21) (localhost,executor driver, partition 21, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 21.0 in stage 0.0 (TID 21)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 19.0 in stage 0.0 (TID 19) in 33 ms on localhost (executor driver) (20/56)
+26/12/22 20:35:06 INFO Executor: Finished task 20.0 in stage 0.0 (TID 20). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 22.0 in stage 0.0 (TID 22) (localhost,executor driver, partition 22, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 22.0 in stage 0.0 (TID 22)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 20.0 in stage 0.0 (TID 20) in 28 ms on localhost (executor driver) (21/56)
+26/12/22 20:35:06 INFO Executor: Finished task 21.0 in stage 0.0 (TID 21). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 23.0 in stage 0.0 (TID 23) (localhost,executor driver, partition 23, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Finished task 22.0 in stage 0.0 (TID 22). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO Executor: Running task 23.0 in stage 0.0 (TID 23)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 21.0 in stage 0.0 (TID 21) in 36 ms on localhost (executor driver) (22/56)
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 24.0 in stage 0.0 (TID 24) (localhost,executor driver, partition 24, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 22.0 in stage 0.0 (TID 22) in 31 ms on localhost (executor driver) (23/56)
+26/12/22 20:35:06 INFO Executor: Running task 24.0 in stage 0.0 (TID 24)
+26/12/22 20:35:06 INFO Executor: Finished task 23.0 in stage 0.0 (TID 23). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 25.0 in stage 0.0 (TID 25) (localhost,executor driver, partition 25, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 25.0 in stage 0.0 (TID 25)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 23.0 in stage 0.0 (TID 23) in 28 ms on localhost (executor driver) (24/56)
+26/12/22 20:35:06 INFO Executor: Finished task 24.0 in stage 0.0 (TID 24). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 26.0 in stage 0.0 (TID 26) (localhost,executor driver, partition 26, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 26.0 in stage 0.0 (TID 26)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 24.0 in stage 0.0 (TID 24) in 27 ms on localhost (executor driver) (25/56)
+26/12/22 20:35:06 INFO Executor: Finished task 25.0 in stage 0.0 (TID 25). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 27.0 in stage 0.0 (TID 27) (localhost,executor driver, partition 27, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 27.0 in stage 0.0 (TID 27)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 25.0 in stage 0.0 (TID 25) in 18 ms on localhost (executor driver) (26/56)
+26/12/22 20:35:06 INFO Executor: Finished task 26.0 in stage 0.0 (TID 26). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 28.0 in stage 0.0 (TID 28) (localhost,executor driver, partition 28, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 28.0 in stage 0.0 (TID 28)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 26.0 in stage 0.0 (TID 26) in 26 ms on localhost (executor driver) (27/56)
+26/12/22 20:35:06 INFO Executor: Finished task 27.0 in stage 0.0 (TID 27). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 29.0 in stage 0.0 (TID 29) (localhost,executor driver, partition 29, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 29.0 in stage 0.0 (TID 29)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 27.0 in stage 0.0 (TID 27) in 28 ms on localhost (executor driver) (28/56)
+26/12/22 20:35:06 INFO Executor: Finished task 28.0 in stage 0.0 (TID 28). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 30.0 in stage 0.0 (TID 30) (localhost,executor driver, partition 30, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 30.0 in stage 0.0 (TID 30)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 28.0 in stage 0.0 (TID 28) in 26 ms on localhost (executor driver) (29/56)
+26/12/22 20:35:06 INFO Executor: Finished task 29.0 in stage 0.0 (TID 29). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 31.0 in stage 0.0 (TID 31) (localhost,executor driver, partition 31, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 31.0 in stage 0.0 (TID 31)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 29.0 in stage 0.0 (TID 29) in 33 ms on localhost (executor driver) (30/56)
+26/12/22 20:35:06 INFO Executor: Finished task 30.0 in stage 0.0 (TID 30). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 32.0 in stage 0.0 (TID 32) (localhost,executor driver, partition 32, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 32.0 in stage 0.0 (TID 32)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 30.0 in stage 0.0 (TID 30) in 45 ms on localhost (executor driver) (31/56)
+26/12/22 20:35:06 INFO Executor: Finished task 31.0 in stage 0.0 (TID 31). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 33.0 in stage 0.0 (TID 33) (localhost,executor driver, partition 33, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 33.0 in stage 0.0 (TID 33)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 31.0 in stage 0.0 (TID 31) in 31 ms on localhost (executor driver) (32/56)
+26/12/22 20:35:06 INFO Executor: Finished task 32.0 in stage 0.0 (TID 32). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 34.0 in stage 0.0 (TID 34) (localhost,executor driver, partition 34, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 34.0 in stage 0.0 (TID 34)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 32.0 in stage 0.0 (TID 32) in 26 ms on localhost (executor driver) (33/56)
+26/12/22 20:35:06 INFO Executor: Finished task 33.0 in stage 0.0 (TID 33). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 35.0 in stage 0.0 (TID 35) (localhost,executor driver, partition 35, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 35.0 in stage 0.0 (TID 35)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 33.0 in stage 0.0 (TID 33) in 28 ms on localhost (executor driver) (34/56)
+26/12/22 20:35:06 INFO Executor: Finished task 34.0 in stage 0.0 (TID 34). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 36.0 in stage 0.0 (TID 36) (localhost,executor driver, partition 36, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 36.0 in stage 0.0 (TID 36)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 34.0 in stage 0.0 (TID 34) in 29 ms on localhost (executor driver) (35/56)
+26/12/22 20:35:06 INFO Executor: Finished task 35.0 in stage 0.0 (TID 35). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 37.0 in stage 0.0 (TID 37) (localhost,executor driver, partition 37, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 37.0 in stage 0.0 (TID 37)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 35.0 in stage 0.0 (TID 35) in 27 ms on localhost (executor driver) (36/56)
+26/12/22 20:35:06 INFO Executor: Finished task 37.0 in stage 0.0 (TID 37). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 38.0 in stage 0.0 (TID 38) (localhost,executor driver, partition 38, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 38.0 in stage 0.0 (TID 38)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 37.0 in stage 0.0 (TID 37) in 18 ms on localhost (executor driver) (37/56)
+26/12/22 20:35:06 INFO Executor: Finished task 36.0 in stage 0.0 (TID 36). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 39.0 in stage 0.0 (TID 39) (localhost,executor driver, partition 39, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 39.0 in stage 0.0 (TID 39)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 36.0 in stage 0.0 (TID 36) in 27 ms on localhost (executor driver) (38/56)
+26/12/22 20:35:06 INFO Executor: Finished task 38.0 in stage 0.0 (TID 38). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 40.0 in stage 0.0 (TID 40) (localhost,executor driver, partition 40, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 40.0 in stage 0.0 (TID 40)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 38.0 in stage 0.0 (TID 38) in 21 ms on localhost (executor driver) (39/56)
+26/12/22 20:35:06 INFO Executor: Finished task 39.0 in stage 0.0 (TID 39). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 41.0 in stage 0.0 (TID 41) (localhost,executor driver, partition 41, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 41.0 in stage 0.0 (TID 41)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 39.0 in stage 0.0 (TID 39) in 25 ms on localhost (executor driver) (40/56)
+26/12/22 20:35:06 INFO Executor: Finished task 40.0 in stage 0.0 (TID 40). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 42.0 in stage 0.0 (TID 42) (localhost,executor driver, partition 42, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 42.0 in stage 0.0 (TID 42)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 40.0 in stage 0.0 (TID 40) in 24 ms on localhost (executor driver) (41/56)
+26/12/22 20:35:06 INFO Executor: Finished task 41.0 in stage 0.0 (TID 41). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 43.0 in stage 0.0 (TID 43) (localhost,executor driver, partition 43, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 43.0 in stage 0.0 (TID 43)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 41.0 in stage 0.0 (TID 41) in 26 ms on localhost (executor driver) (42/56)
+26/12/22 20:35:06 INFO Executor: Finished task 42.0 in stage 0.0 (TID 42). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 44.0 in stage 0.0 (TID 44) (localhost,executor driver, partition 44, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 44.0 in stage 0.0 (TID 44)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 42.0 in stage 0.0 (TID 42) in 20 ms on localhost (executor driver) (43/56)
+26/12/22 20:35:06 INFO Executor: Finished task 43.0 in stage 0.0 (TID 43). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 45.0 in stage 0.0 (TID 45) (localhost,executor driver, partition 45, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 45.0 in stage 0.0 (TID 45)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 43.0 in stage 0.0 (TID 43) in 26 ms on localhost (executor driver) (44/56)
+26/12/22 20:35:06 INFO Executor: Finished task 44.0 in stage 0.0 (TID 44). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 46.0 in stage 0.0 (TID 46) (localhost,executor driver, partition 46, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 46.0 in stage 0.0 (TID 46)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 44.0 in stage 0.0 (TID 44) in 27 ms on localhost (executor driver) (45/56)
+26/12/22 20:35:06 INFO Executor: Finished task 45.0 in stage 0.0 (TID 45). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 47.0 in stage 0.0 (TID 47) (localhost,executor driver, partition 47, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 47.0 in stage 0.0 (TID 47)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 45.0 in stage 0.0 (TID 45) in 20 ms on localhost (executor driver) (46/56)
+26/12/22 20:35:06 INFO Executor: Finished task 46.0 in stage 0.0 (TID 46). 2883 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 48.0 in stage 0.0 (TID 48) (localhost,executor driver, partition 48, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Finished task 47.0 in stage 0.0 (TID 47). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO Executor: Running task 48.0 in stage 0.0 (TID 48)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 46.0 in stage 0.0 (TID 46) in 46 ms on localhost (executor driver) (47/56)
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 49.0 in stage 0.0 (TID 49) (localhost,executor driver, partition 49, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 49.0 in stage 0.0 (TID 49)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 47.0 in stage 0.0 (TID 47) in 50 ms on localhost (executor driver) (48/56)
+26/12/22 20:35:06 INFO Executor: Finished task 48.0 in stage 0.0 (TID 48). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 50.0 in stage 0.0 (TID 50) (localhost,executor driver, partition 50, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 48.0 in stage 0.0 (TID 48) in 53 ms on localhost (executor driver) (49/56)
+26/12/22 20:35:06 INFO Executor: Running task 50.0 in stage 0.0 (TID 50)
+26/12/22 20:35:06 INFO Executor: Finished task 49.0 in stage 0.0 (TID 49). 2840 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 51.0 in stage 0.0 (TID 51) (localhost,executor driver, partition 51, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 49.0 in stage 0.0 (TID 49) in 58 ms on localhost (executor driver) (50/56)
+26/12/22 20:35:06 INFO Executor: Running task 51.0 in stage 0.0 (TID 51)
+26/12/22 20:35:06 INFO Executor: Finished task 50.0 in stage 0.0 (TID 50). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 52.0 in stage 0.0 (TID 52) (localhost,executor driver, partition 52, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 52.0 in stage 0.0 (TID 52)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 50.0 in stage 0.0 (TID 50) in 33 ms on localhost (executor driver) (51/56)
+26/12/22 20:35:06 INFO Executor: Finished task 51.0 in stage 0.0 (TID 51). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 53.0 in stage 0.0 (TID 53) (localhost,executor driver, partition 53, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 53.0 in stage 0.0 (TID 53)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 51.0 in stage 0.0 (TID 51) in 31 ms on localhost (executor driver) (52/56)
+26/12/22 20:35:06 INFO Executor: Finished task 52.0 in stage 0.0 (TID 52). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 54.0 in stage 0.0 (TID 54) (localhost,executor driver, partition 54, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 52.0 in stage 0.0 (TID 52) in 29 ms on localhost (executor driver) (53/56)
+26/12/22 20:35:06 INFO Executor: Running task 54.0 in stage 0.0 (TID 54)
+26/12/22 20:35:06 INFO Executor: Finished task 53.0 in stage 0.0 (TID 53). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Starting task 55.0 in stage 0.0 (TID 55) (localhost,executor driver, partition 55, PROCESS_LOCAL, 9873 bytes) 
+26/12/22 20:35:06 INFO Executor: Running task 55.0 in stage 0.0 (TID 55)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 53.0 in stage 0.0 (TID 53) in 26 ms on localhost (executor driver) (54/56)
+26/12/22 20:35:06 INFO Executor: Finished task 54.0 in stage 0.0 (TID 54). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO Executor: Finished task 55.0 in stage 0.0 (TID 55). 2797 bytes result sent to driver
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 54.0 in stage 0.0 (TID 54) in 34 ms on localhost (executor driver) (55/56)
+26/12/22 20:35:06 INFO TaskSetManager: Finished task 55.0 in stage 0.0 (TID 55) in 29 ms on localhost (executor driver) (56/56)
+26/12/22 20:35:06 INFO DAGScheduler: ResultStage 0 (csv at NativeMethodAccessorImpl.java:0) finished in 1358 ms
+26/12/22 20:35:06 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+26/12/22 20:35:06 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/22 20:35:06 INFO TaskSchedulerImpl: Canceling stage 0
+26/12/22 20:35:06 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/12/22 20:35:06 INFO DAGScheduler: Job 0 finished: csv at NativeMethodAccessorImpl.java:0, took 1416.627664 ms
+26/12/22 20:35:06 INFO InMemoryFileIndex: It took 1663 ms to list leaf files for 56 paths.
+26/12/22 20:35:08 INFO FileSourceStrategy: Pushed Filters: IsNotNull(value),IsNull(qflag),GreaterThanOrEqual(value,0)
+26/12/22 20:35:08 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(value#3), isnull(qflag#5), (value#3 >= 0))
+26/12/22 20:35:08 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:35:08 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:35:08 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:35:08 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:35:08 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:35:08 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:35:08 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:35:08 INFO CodeGenerator: Code generated in 344.275199 ms
+26/12/22 20:35:09 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 214.6 KiB, free 479.8 MiB)
+26/12/22 20:35:09 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 479.8 MiB)
+26/12/22 20:35:09 INFO SparkContext: Created broadcast 1 from parquet at NativeMethodAccessorImpl.java:0
+26/12/22 20:35:09 INFO FileSourceScanExec: Planning scan with bin packing, max size: 134217728 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/22 20:35:09 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/22 20:35:09 INFO DAGScheduler: Got job 1 (parquet at NativeMethodAccessorImpl.java:0) with 15 output partitions
+26/12/22 20:35:09 INFO DAGScheduler: Final stage: ResultStage 1 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/22 20:35:09 INFO DAGScheduler: Parents of final stage: List()
+26/12/22 20:35:09 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:35:09 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[5] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/22 20:35:09 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 259.5 KiB, free 479.5 MiB)
+26/12/22 20:35:09 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 94.8 KiB, free 479.4 MiB)
+26/12/22 20:35:09 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:35:09 INFO DAGScheduler: Submitting 15 missing tasks from ResultStage 1 (MapPartitionsRDD[5] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/22 20:35:09 INFO TaskSchedulerImpl: Adding task set 1.0 with 15 tasks resource profile 0
+26/12/22 20:35:09 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 56) (localhost,executor driver, partition 0, PROCESS_LOCAL, 10377 bytes) 
+26/12/22 20:35:09 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 57) (localhost,executor driver, partition 1, PROCESS_LOCAL, 10377 bytes) 
+26/12/22 20:35:09 INFO Executor: Running task 1.0 in stage 1.0 (TID 57)
+26/12/22 20:35:09 INFO Executor: Running task 0.0 in stage 1.0 (TID 56)
+26/12/22 20:35:09 INFO CodeGenerator: Code generated in 43.176142 ms
+26/12/22 20:35:09 INFO CodeGenerator: Code generated in 21.811984 ms
+26/12/22 20:35:09 INFO CodeGenerator: Code generated in 10.937927 ms
+26/12/22 20:35:09 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:35:09 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:35:09 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:35:09 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:35:09 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:35:09 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:35:09 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:35:09 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:35:09 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:35:09 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:35:09 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:35:09 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:35:09 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2023.csv.gz, range: 0-49690565, partition values: [empty row]
+26/12/22 20:35:09 INFO CodeGenerator: Code generated in 16.182563 ms
+26/12/22 20:35:09 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2024.csv.gz, range: 0-51145247, partition values: [empty row]
+26/12/22 20:35:09 INFO CodeGenerator: Code generated in 20.244657 ms
+26/12/22 20:35:09 INFO CodeGenerator: Code generated in 7.856126 ms
+26/12/22 20:35:09 INFO CodeGenerator: Code generated in 6.80535 ms
+26/12/22 20:35:09 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:35:09 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:35:17 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:35:17 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:35:23 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:35:24 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:35:29 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:35:30 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:35:35 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2021.csv.gz, range: 0-48056557, partition values: [empty row]
+26/12/22 20:35:35 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:35:36 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:35:36 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2025.csv.gz, range: 0-50155106, partition values: [empty row]
+26/12/22 20:35:36 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:35:37 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:35:42 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:35:43 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:35:48 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:35:50 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:35:55 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:35:56 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:35:59 INFO CodeGenerator: Code generated in 22.874079 ms
+26/12/22 20:35:59 INFO CodeGenerator: Code generated in 19.373697 ms
+26/12/22 20:35:59 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:35:59 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:35:59 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:35:59 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:36:03 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:36:03 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:36:03 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:36:03 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:36:12 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:36:12 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:36:12 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:36:12 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:36:14 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:36:14 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:36:14 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:36:14 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:36:22 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000001_57' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000001
+26/12/22 20:36:22 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000001_57: Committed. Elapsed time: 1 ms.
+26/12/22 20:36:22 INFO Executor: Finished task 1.0 in stage 1.0 (TID 57). 3704 bytes result sent to driver
+26/12/22 20:36:22 INFO TaskSetManager: Starting task 2.0 in stage 1.0 (TID 58) (localhost,executor driver, partition 2, PROCESS_LOCAL, 10377 bytes) 
+26/12/22 20:36:22 INFO Executor: Running task 2.0 in stage 1.0 (TID 58)
+26/12/22 20:36:22 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 57) in 73232 ms on localhost (executor driver) (1/15)
+26/12/22 20:36:22 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:36:22 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:36:22 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:36:22 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:36:22 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:36:22 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:36:22 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2022.csv.gz, range: 0-47966803, partition values: [empty row]
+26/12/22 20:36:22 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:36:23 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000000_56' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000000
+26/12/22 20:36:23 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000000_56: Committed. Elapsed time: 1 ms.
+26/12/22 20:36:23 INFO Executor: Finished task 0.0 in stage 1.0 (TID 56). 3661 bytes result sent to driver
+26/12/22 20:36:23 INFO TaskSetManager: Starting task 3.0 in stage 1.0 (TID 59) (localhost,executor driver, partition 3, PROCESS_LOCAL, 10377 bytes) 
+26/12/22 20:36:23 INFO Executor: Running task 3.0 in stage 1.0 (TID 59)
+26/12/22 20:36:23 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 56) in 73897 ms on localhost (executor driver) (2/15)
+26/12/22 20:36:23 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:36:23 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:36:23 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:36:23 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:36:23 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:36:23 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:36:23 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2019.csv.gz, range: 0-45298482, partition values: [empty row]
+26/12/22 20:36:23 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:36:29 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:36:29 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:36:36 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:36:37 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:36:44 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:36:44 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:36:48 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2018.csv.gz, range: 0-44558817, partition values: [empty row]
+26/12/22 20:36:48 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:36:51 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2020.csv.gz, range: 0-46932776, partition values: [empty row]
+26/12/22 20:36:51 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:36:53 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:36:53 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:37:00 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:37:01 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:37:07 INFO UnsafeExternalSorter: Thread 108 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:37:08 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:37:13 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:13 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:13 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:37:13 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:37:15 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:37:18 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:18 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:18 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:37:18 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:37:21 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:21 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:21 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:37:21 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:37:27 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:27 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:37:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:37:27 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:37:30 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000003_59' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000003
+26/12/22 20:37:30 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000003_59: Committed. Elapsed time: 0 ms.
+26/12/22 20:37:30 INFO Executor: Finished task 3.0 in stage 1.0 (TID 59). 3661 bytes result sent to driver
+26/12/22 20:37:30 INFO TaskSetManager: Starting task 4.0 in stage 1.0 (TID 60) (localhost,executor driver, partition 4, PROCESS_LOCAL, 10377 bytes) 
+26/12/22 20:37:30 INFO TaskSetManager: Finished task 3.0 in stage 1.0 (TID 59) in 67728 ms on localhost (executor driver) (3/15)
+26/12/22 20:37:30 INFO Executor: Running task 4.0 in stage 1.0 (TID 60)
+26/12/22 20:37:30 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:37:30 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:37:30 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:37:30 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:37:30 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:37:30 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:37:30 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2017.csv.gz, range: 0-43552197, partition values: [empty row]
+26/12/22 20:37:30 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:37:36 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:37:37 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000002_58' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000002
+26/12/22 20:37:37 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000002_58: Committed. Elapsed time: 0 ms.
+26/12/22 20:37:37 INFO Executor: Finished task 2.0 in stage 1.0 (TID 58). 3661 bytes result sent to driver
+26/12/22 20:37:37 INFO TaskSetManager: Starting task 5.0 in stage 1.0 (TID 61) (localhost,executor driver, partition 5, PROCESS_LOCAL, 10377 bytes) 
+26/12/22 20:37:37 INFO TaskSetManager: Finished task 2.0 in stage 1.0 (TID 58) in 74776 ms on localhost (executor driver) (4/15)
+26/12/22 20:37:37 INFO Executor: Running task 5.0 in stage 1.0 (TID 61)
+26/12/22 20:37:37 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:37:37 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:37:37 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:37:37 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:37:37 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:37:37 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:37:37 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2016.csv.gz, range: 0-42661870, partition values: [empty row]
+26/12/22 20:37:37 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:37:42 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:37:43 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:37:48 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:37:50 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:37:51 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2015.csv.gz, range: 0-42799351, partition values: [empty row]
+26/12/22 20:37:51 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:37:55 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:37:58 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:38:00 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2014.csv.gz, range: 0-42288219, partition values: [empty row]
+26/12/22 20:38:00 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:38:01 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:38:04 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:38:07 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:38:11 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:38:12 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:12 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:12 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:38:12 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:38:18 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:38:20 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:20 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:38:20 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:38:22 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:22 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:22 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:38:22 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:38:29 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000004_60' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000004
+26/12/22 20:38:29 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000004_60: Committed. Elapsed time: 1 ms.
+26/12/22 20:38:29 INFO Executor: Finished task 4.0 in stage 1.0 (TID 60). 3661 bytes result sent to driver
+26/12/22 20:38:29 INFO TaskSetManager: Starting task 6.0 in stage 1.0 (TID 62) (localhost,executor driver, partition 6, PROCESS_LOCAL, 10497 bytes) 
+26/12/22 20:38:29 INFO Executor: Running task 6.0 in stage 1.0 (TID 62)
+26/12/22 20:38:29 INFO TaskSetManager: Finished task 4.0 in stage 1.0 (TID 60) in 58771 ms on localhost (executor driver) (5/15)
+26/12/22 20:38:29 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:38:29 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:38:29 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:38:29 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:38:29 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:38:29 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:38:29 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2013.csv.gz, range: 0-42282841, partition values: [empty row]
+26/12/22 20:38:29 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:38:30 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:30 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:38:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:38:30 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:38:35 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:38:38 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000005_61' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000005
+26/12/22 20:38:38 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000005_61: Committed. Elapsed time: 1 ms.
+26/12/22 20:38:38 INFO Executor: Finished task 5.0 in stage 1.0 (TID 61). 3704 bytes result sent to driver
+26/12/22 20:38:38 INFO TaskSetManager: Starting task 7.0 in stage 1.0 (TID 63) (localhost,executor driver, partition 7, PROCESS_LOCAL, 10497 bytes) 
+26/12/22 20:38:38 INFO Executor: Running task 7.0 in stage 1.0 (TID 63)
+26/12/22 20:38:38 INFO TaskSetManager: Finished task 5.0 in stage 1.0 (TID 61) in 61242 ms on localhost (executor driver) (6/15)
+26/12/22 20:38:38 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:38:38 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:38:38 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:38:38 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:38:38 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:38:38 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:38:38 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2010.csv.gz, range: 0-39088356, partition values: [empty row]
+26/12/22 20:38:38 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:38:41 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:38:44 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:38:47 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:38:49 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2012.csv.gz, range: 0-40976857, partition values: [empty row]
+26/12/22 20:38:49 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:38:50 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:38:53 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:38:57 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:38:58 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2009.csv.gz, range: 0-37494667, partition values: [empty row]
+26/12/22 20:38:58 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:38:59 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:39:03 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:39:05 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:39:09 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2011.csv.gz, range: 0-39571451, partition values: [empty row]
+26/12/22 20:39:09 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:39:09 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:39:12 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:39:16 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2008.csv.gz, range: 0-33586595, partition values: [empty row]
+26/12/22 20:39:16 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:39:16 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:39:19 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (7 times so far)
+26/12/22 20:39:23 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:39:25 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (8 times so far)
+26/12/22 20:39:29 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:29 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:39:29 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:39:29 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (7 times so far)
+26/12/22 20:39:33 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:33 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:39:34 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:39:38 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:38 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:39:38 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:39:41 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:41 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:41 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:39:41 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:39:45 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:45 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:45 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:39:45 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:39:48 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:48 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:39:48 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:39:48 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:39:54 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000006_62' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000006
+26/12/22 20:39:54 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000006_62: Committed. Elapsed time: 0 ms.
+26/12/22 20:39:54 INFO Executor: Finished task 6.0 in stage 1.0 (TID 62). 3767 bytes result sent to driver
+26/12/22 20:39:54 INFO TaskSetManager: Starting task 8.0 in stage 1.0 (TID 64) (localhost,executor driver, partition 8, PROCESS_LOCAL, 10617 bytes) 
+26/12/22 20:39:54 INFO Executor: Running task 8.0 in stage 1.0 (TID 64)
+26/12/22 20:39:54 INFO TaskSetManager: Finished task 6.0 in stage 1.0 (TID 62) in 84366 ms on localhost (executor driver) (7/15)
+26/12/22 20:39:54 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:39:54 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:39:54 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:39:54 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:39:54 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:39:54 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:39:54 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2007.csv.gz, range: 0-27588336, partition values: [empty row]
+26/12/22 20:39:54 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:39:54 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000007_63' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000007
+26/12/22 20:39:54 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000007_63: Committed. Elapsed time: 0 ms.
+26/12/22 20:39:54 INFO Executor: Finished task 7.0 in stage 1.0 (TID 63). 3724 bytes result sent to driver
+26/12/22 20:39:54 INFO TaskSetManager: Starting task 9.0 in stage 1.0 (TID 65) (localhost,executor driver, partition 9, PROCESS_LOCAL, 10737 bytes) 
+26/12/22 20:39:54 INFO Executor: Running task 9.0 in stage 1.0 (TID 65)
+26/12/22 20:39:54 INFO TaskSetManager: Finished task 7.0 in stage 1.0 (TID 63) in 76409 ms on localhost (executor driver) (8/15)
+26/12/22 20:39:54 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:39:54 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:39:54 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:39:54 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:39:54 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:39:54 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:39:54 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2003.csv.gz, range: 0-20915741, partition values: [empty row]
+26/12/22 20:39:54 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:00 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:40:01 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:40:05 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2002.csv.gz, range: 0-20393373, partition values: [empty row]
+26/12/22 20:40:05 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:07 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:40:07 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:40:08 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2006.csv.gz, range: 0-24402592, partition values: [empty row]
+26/12/22 20:40:08 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:14 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:40:15 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:40:16 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2001.csv.gz, range: 0-20058595, partition values: [empty row]
+26/12/22 20:40:16 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:22 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:40:22 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:40:23 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2005.csv.gz, range: 0-22892425, partition values: [empty row]
+26/12/22 20:40:23 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2000.csv.gz, range: 0-20006366, partition values: [empty row]
+26/12/22 20:40:28 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:29 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:40:30 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:40:35 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2004.csv.gz, range: 0-22138596, partition values: [empty row]
+26/12/22 20:40:35 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:36 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:40:37 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:40:40 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1999.csv.gz, range: 0-19662460, partition values: [empty row]
+26/12/22 20:40:40 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:40:44 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:40:44 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:40:48 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:48 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:48 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:40:48 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:40:51 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:51 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:51 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:40:51 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:40:53 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:53 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:53 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:40:53 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:40:54 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:54 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:55 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:40:55 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:40:58 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:58 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:58 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:40:58 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:40:58 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:58 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:40:58 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:40:58 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:41:02 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:02 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:02 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:41:02 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:41:03 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:03 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:03 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:41:04 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:41:06 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:06 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:06 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:41:06 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:41:08 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000008_64' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000008
+26/12/22 20:41:08 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000008_64: Committed. Elapsed time: 0 ms.
+26/12/22 20:41:08 INFO Executor: Finished task 8.0 in stage 1.0 (TID 64). 3830 bytes result sent to driver
+26/12/22 20:41:08 INFO TaskSetManager: Starting task 10.0 in stage 1.0 (TID 66) (localhost,executor driver, partition 10, PROCESS_LOCAL, 10737 bytes) 
+26/12/22 20:41:08 INFO TaskSetManager: Finished task 8.0 in stage 1.0 (TID 64) in 74596 ms on localhost (executor driver) (9/15)
+26/12/22 20:41:08 INFO Executor: Running task 10.0 in stage 1.0 (TID 66)
+26/12/22 20:41:08 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:41:08 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:41:08 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:41:08 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:41:08 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:41:08 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:41:08 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1998.csv.gz, range: 0-19448852, partition values: [empty row]
+26/12/22 20:41:08 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:09 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000009_65' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000009
+26/12/22 20:41:09 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000009_65: Committed. Elapsed time: 0 ms.
+26/12/22 20:41:09 INFO Executor: Finished task 9.0 in stage 1.0 (TID 65). 3871 bytes result sent to driver
+26/12/22 20:41:09 INFO TaskSetManager: Starting task 11.0 in stage 1.0 (TID 67) (localhost,executor driver, partition 11, PROCESS_LOCAL, 10857 bytes) 
+26/12/22 20:41:09 INFO Executor: Running task 11.0 in stage 1.0 (TID 67)
+26/12/22 20:41:09 INFO TaskSetManager: Finished task 9.0 in stage 1.0 (TID 65) in 75054 ms on localhost (executor driver) (10/15)
+26/12/22 20:41:10 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:41:10 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:41:10 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:41:10 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:41:10 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:41:10 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:41:10 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1993.csv.gz, range: 0-18867597, partition values: [empty row]
+26/12/22 20:41:10 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:15 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:41:16 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:41:18 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1970.csv.gz, range: 0-19440940, partition values: [empty row]
+26/12/22 20:41:18 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:19 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1982.csv.gz, range: 0-18834708, partition values: [empty row]
+26/12/22 20:41:19 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:22 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:41:22 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:41:27 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1971.csv.gz, range: 0-19188506, partition values: [empty row]
+26/12/22 20:41:27 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1984.csv.gz, range: 0-18831865, partition values: [empty row]
+26/12/22 20:41:28 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:28 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:41:28 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:41:33 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:41:34 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:41:36 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1992.csv.gz, range: 0-18735268, partition values: [empty row]
+26/12/22 20:41:36 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:36 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1972.csv.gz, range: 0-19068028, partition values: [empty row]
+26/12/22 20:41:36 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:39 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:41:40 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:41:45 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1994.csv.gz, range: 0-18637597, partition values: [empty row]
+26/12/22 20:41:45 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:45 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1983.csv.gz, range: 0-18954919, partition values: [empty row]
+26/12/22 20:41:45 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:45 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:41:47 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:41:51 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:41:53 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:41:54 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1991.csv.gz, range: 0-18633317, partition values: [empty row]
+26/12/22 20:41:54 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:41:54 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:54 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:54 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:41:54 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:41:57 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:57 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:41:57 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:41:57 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:41:59 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (7 times so far)
+26/12/22 20:42:01 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:01 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:01 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:01 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:02 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:02 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:02 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:02 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:04 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:04 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:04 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:04 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:06 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:06 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:06 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:06 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:07 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:07 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:07 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:07 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:09 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:09 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:09 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:09 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:10 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000010_66' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000010
+26/12/22 20:42:10 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000010_66: Committed. Elapsed time: 0 ms.
+26/12/22 20:42:10 INFO Executor: Finished task 10.0 in stage 1.0 (TID 66). 3871 bytes result sent to driver
+26/12/22 20:42:10 INFO TaskSetManager: Starting task 12.0 in stage 1.0 (TID 68) (localhost,executor driver, partition 12, PROCESS_LOCAL, 10857 bytes) 
+26/12/22 20:42:10 INFO Executor: Running task 12.0 in stage 1.0 (TID 68)
+26/12/22 20:42:10 INFO TaskSetManager: Finished task 10.0 in stage 1.0 (TID 66) in 62203 ms on localhost (executor driver) (11/15)
+26/12/22 20:42:10 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:42:10 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:42:10 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:42:10 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:42:10 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:42:10 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:42:10 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1990.csv.gz, range: 0-18607664, partition values: [empty row]
+26/12/22 20:42:10 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:12 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:12 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:12 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:12 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:14 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:14 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:14 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:14 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:16 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:42:17 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:17 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:42:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:42:18 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:42:18 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1986.csv.gz, range: 0-18599407, partition values: [empty row]
+26/12/22 20:42:18 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:20 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000011_67' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000011
+26/12/22 20:42:20 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000011_67: Committed. Elapsed time: 0 ms.
+26/12/22 20:42:20 INFO Executor: Finished task 11.0 in stage 1.0 (TID 67). 3878 bytes result sent to driver
+26/12/22 20:42:20 INFO TaskSetManager: Starting task 13.0 in stage 1.0 (TID 69) (localhost,executor driver, partition 13, PROCESS_LOCAL, 10857 bytes) 
+26/12/22 20:42:20 INFO Executor: Running task 13.0 in stage 1.0 (TID 69)
+26/12/22 20:42:20 INFO TaskSetManager: Finished task 11.0 in stage 1.0 (TID 67) in 70620 ms on localhost (executor driver) (12/15)
+26/12/22 20:42:20 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:42:20 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:42:20 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:42:20 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:42:20 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:42:20 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:42:20 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1974.csv.gz, range: 0-18509392, partition values: [empty row]
+26/12/22 20:42:20 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:21 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:42:25 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:42:26 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1985.csv.gz, range: 0-18594223, partition values: [empty row]
+26/12/22 20:42:26 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:27 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:42:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1997.csv.gz, range: 0-18506148, partition values: [empty row]
+26/12/22 20:42:28 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:32 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (1 time so far)
+26/12/22 20:42:35 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:42:36 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1989.csv.gz, range: 0-18581506, partition values: [empty row]
+26/12/22 20:42:36 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:38 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1975.csv.gz, range: 0-18378381, partition values: [empty row]
+26/12/22 20:42:38 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:38 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (2 times so far)
+26/12/22 20:42:41 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:42:45 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (3 times so far)
+26/12/22 20:42:45 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1996.csv.gz, range: 0-18568532, partition values: [empty row]
+26/12/22 20:42:45 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:47 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1987.csv.gz, range: 0-18370782, partition values: [empty row]
+26/12/22 20:42:47 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:48 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:42:51 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (4 times so far)
+26/12/22 20:42:55 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:42:55 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1973.csv.gz, range: 0-18535751, partition values: [empty row]
+26/12/22 20:42:55 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:56 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1995.csv.gz, range: 0-18354075, partition values: [empty row]
+26/12/22 20:42:56 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:42:59 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (5 times so far)
+26/12/22 20:43:03 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (7 times so far)
+26/12/22 20:43:06 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (6 times so far)
+26/12/22 20:43:07 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1988.csv.gz, range: 0-18250994, partition values: [empty row]
+26/12/22 20:43:07 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:43:08 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:08 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:08 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:08 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:14 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:14 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:14 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:14 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:15 INFO UnsafeExternalSorter: Thread 109 spilling sort data of 232.0 MiB to disk (7 times so far)
+26/12/22 20:43:19 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:19 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:19 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:19 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:19 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:19 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:19 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:19 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:23 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:23 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:23 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:23 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:24 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:24 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:24 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:24 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:27 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:27 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:28 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:28 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:28 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:28 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:32 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:32 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:32 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:32 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:32 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:33 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:36 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000012_68' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000012
+26/12/22 20:43:36 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000012_68: Committed. Elapsed time: 3 ms.
+26/12/22 20:43:36 INFO Executor: Finished task 12.0 in stage 1.0 (TID 68). 3921 bytes result sent to driver
+26/12/22 20:43:36 INFO TaskSetManager: Starting task 14.0 in stage 1.0 (TID 70) (localhost,executor driver, partition 14, PROCESS_LOCAL, 10857 bytes) 
+26/12/22 20:43:36 INFO Executor: Running task 14.0 in stage 1.0 (TID 70)
+26/12/22 20:43:36 INFO TaskSetManager: Finished task 12.0 in stage 1.0 (TID 68) in 85835 ms on localhost (executor driver) (13/15)
+26/12/22 20:43:36 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:43:36 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:43:36 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:43:36 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/22 20:43:36 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/22 20:43:36 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/22 20:43:36 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1981.csv.gz, range: 0-18202790, partition values: [empty row]
+26/12/22 20:43:36 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:43:37 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:37 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:37 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:41 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:41 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:43:41 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:43:41 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:43:44 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 232.0 MiB to disk (0 time so far)
+26/12/22 20:43:45 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000013_69' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000013
+26/12/22 20:43:45 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000013_69: Committed. Elapsed time: 0 ms.
+26/12/22 20:43:45 INFO Executor: Finished task 13.0 in stage 1.0 (TID 69). 3878 bytes result sent to driver
+26/12/22 20:43:45 INFO TaskSetManager: Finished task 13.0 in stage 1.0 (TID 69) in 84887 ms on localhost (executor driver) (14/15)
+26/12/22 20:43:47 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1976.csv.gz, range: 0-17908815, partition values: [empty row]
+26/12/22 20:43:47 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:43:56 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1979.csv.gz, range: 0-17828449, partition values: [empty row]
+26/12/22 20:43:56 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:43:57 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 472.0 MiB to disk (1 time so far)
+26/12/22 20:44:08 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1977.csv.gz, range: 0-17786520, partition values: [empty row]
+26/12/22 20:44:08 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:44:14 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 472.0 MiB to disk (2 times so far)
+26/12/22 20:44:20 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1980.csv.gz, range: 0-17741661, partition values: [empty row]
+26/12/22 20:44:20 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:44:30 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1978.csv.gz, range: 0-17609973, partition values: [empty row]
+26/12/22 20:44:30 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:44:30 INFO UnsafeExternalSorter: Thread 187 spilling sort data of 472.0 MiB to disk (3 times so far)
+26/12/22 20:44:39 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:39 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:44:39 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:44:43 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:43 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:43 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:44:43 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:44:46 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:46 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:46 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:44:46 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:44:49 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:49 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:49 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:44:49 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:44:52 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:52 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:52 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:44:52 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:44:56 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:56 INFO CodecConfig: Compression: ZSTD
+26/12/22 20:44:56 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/22 20:44:56 INFO CodecPool: Got brand-new compressor [.zstd]
+26/12/22 20:45:00 INFO FileOutputCommitter: Saved output of task 'attempt_202612222035094649092440572011327_0001_m_000014_70' to file:/home/sam/winter/rain-check/data/lake/prcp/.spark-staging-d5eed778-e777-4151-b93b-6bad76c19fc8/_temporary/0/task_202612222035094649092440572011327_0001_m_000014
+26/12/22 20:45:00 INFO SparkHadoopMapRedUtil: attempt_202612222035094649092440572011327_0001_m_000014_70: Committed. Elapsed time: 0 ms.
+26/12/22 20:45:00 INFO Executor: Finished task 14.0 in stage 1.0 (TID 70). 3921 bytes result sent to driver
+26/12/22 20:45:00 INFO TaskSetManager: Finished task 14.0 in stage 1.0 (TID 70) in 83603 ms on localhost (executor driver) (15/15)
+26/12/22 20:45:00 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool 
+26/12/22 20:45:00 INFO DAGScheduler: ResultStage 1 (parquet at NativeMethodAccessorImpl.java:0) finished in 591041 ms
+26/12/22 20:45:00 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/22 20:45:00 INFO TaskSchedulerImpl: Canceling stage 1
+26/12/22 20:45:00 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage finished
+26/12/22 20:45:00 INFO DAGScheduler: Job 1 finished: parquet at NativeMethodAccessorImpl.java:0, took 591047.973154 ms
+26/12/22 20:45:00 INFO FileFormatWriter: Start to commit write Job a881554e-2c20-46f5-9ca2-d60742743426.
+26/12/22 20:45:00 INFO FileFormatWriter: Write Job a881554e-2c20-46f5-9ca2-d60742743426 committed. Elapsed time: 95 ms.
+26/12/22 20:45:00 INFO FileFormatWriter: Finished processing stats for write job a881554e-2c20-46f5-9ca2-d60742743426.
+26/12/22 20:45:00 INFO FileSourceStrategy: Pushed Filters: 
+26/12/22 20:45:00 INFO FileSourceStrategy: Post-Scan Filters: Set()
+26/12/22 20:45:01 INFO CodeGenerator: Code generated in 62.91843 ms
+26/12/22 20:45:01 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 214.6 KiB, free 479.2 MiB)
+26/12/22 20:45:01 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 38.6 KiB, free 479.2 MiB)
+26/12/22 20:45:01 INFO SparkContext: Created broadcast 3 from first at /home/sam/winter/rain-check/spark/to_parquet.py:38
+26/12/22 20:45:01 INFO FileSourceScanExec: Planning scan with bin packing, max size: 134217728 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/22 20:45:01 INFO DAGScheduler: Registering RDD 9 (first at /home/sam/winter/rain-check/spark/to_parquet.py:38) as input to shuffle 0
+26/12/22 20:45:01 INFO DAGScheduler: Got map stage job 2 (first at /home/sam/winter/rain-check/spark/to_parquet.py:38) with 15 output partitions
+26/12/22 20:45:01 INFO DAGScheduler: Final stage: ShuffleMapStage 2 (first at /home/sam/winter/rain-check/spark/to_parquet.py:38)
+26/12/22 20:45:01 INFO DAGScheduler: Parents of final stage: List()
+26/12/22 20:45:01 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:45:01 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[9] at first at /home/sam/winter/rain-check/spark/to_parquet.py:38), which has no missing parents
+26/12/22 20:45:01 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 23.9 KiB, free 479.5 MiB)
+26/12/22 20:45:01 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 10.9 KiB, free 479.5 MiB)
+26/12/22 20:45:01 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:45:01 INFO DAGScheduler: Submitting 15 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[9] at first at /home/sam/winter/rain-check/spark/to_parquet.py:38) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/22 20:45:01 INFO TaskSchedulerImpl: Adding task set 2.0 with 15 tasks resource profile 0
+26/12/22 20:45:01 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 71) (localhost,executor driver, partition 0, PROCESS_LOCAL, 10366 bytes) 
+26/12/22 20:45:01 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 72) (localhost,executor driver, partition 1, PROCESS_LOCAL, 10366 bytes) 
+26/12/22 20:45:01 INFO Executor: Running task 1.0 in stage 2.0 (TID 72)
+26/12/22 20:45:01 INFO Executor: Running task 0.0 in stage 2.0 (TID 71)
+26/12/22 20:45:01 INFO CodeGenerator: Code generated in 47.556737 ms
+26/12/22 20:45:01 INFO SecurityManager: Changing view acls to: sam
+26/12/22 20:45:01 INFO SecurityManager: Changing modify acls to: sam
+26/12/22 20:45:01 INFO SecurityManager: Changing view acls groups to: sam
+26/12/22 20:45:01 INFO SecurityManager: Changing modify acls groups to: sam
+26/12/22 20:45:01 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: sam groups with view permissions: EMPTY; users with modify permissions: sam; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/22 20:45:01 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2023.csv.gz, range: 0-49690565, partition values: [empty row]
+26/12/22 20:45:01 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2024.csv.gz, range: 0-51145247, partition values: [empty row]
+26/12/22 20:45:01 INFO CodeGenerator: Code generated in 17.502162 ms
+26/12/22 20:45:01 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:01 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:12 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2025.csv.gz, range: 0-50155106, partition values: [empty row]
+26/12/22 20:45:12 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:12 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2021.csv.gz, range: 0-48056557, partition values: [empty row]
+26/12/22 20:45:12 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:21 INFO Executor: Finished task 0.0 in stage 2.0 (TID 71). 2039 bytes result sent to driver
+26/12/22 20:45:21 INFO TaskSetManager: Starting task 2.0 in stage 2.0 (TID 73) (localhost,executor driver, partition 2, PROCESS_LOCAL, 10366 bytes) 
+26/12/22 20:45:21 INFO Executor: Running task 2.0 in stage 2.0 (TID 73)
+26/12/22 20:45:21 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 71) in 19856 ms on localhost (executor driver) (1/15)
+26/12/22 20:45:21 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2022.csv.gz, range: 0-47966803, partition values: [empty row]
+26/12/22 20:45:21 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:22 INFO Executor: Finished task 1.0 in stage 2.0 (TID 72). 1996 bytes result sent to driver
+26/12/22 20:45:22 INFO TaskSetManager: Starting task 3.0 in stage 2.0 (TID 74) (localhost,executor driver, partition 3, PROCESS_LOCAL, 10366 bytes) 
+26/12/22 20:45:22 INFO Executor: Running task 3.0 in stage 2.0 (TID 74)
+26/12/22 20:45:22 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 72) in 21656 ms on localhost (executor driver) (2/15)
+26/12/22 20:45:22 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2019.csv.gz, range: 0-45298482, partition values: [empty row]
+26/12/22 20:45:22 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:29 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2020.csv.gz, range: 0-46932776, partition values: [empty row]
+26/12/22 20:45:29 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:31 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2018.csv.gz, range: 0-44558817, partition values: [empty row]
+26/12/22 20:45:31 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:37 INFO Executor: Finished task 2.0 in stage 2.0 (TID 73). 1996 bytes result sent to driver
+26/12/22 20:45:37 INFO TaskSetManager: Starting task 4.0 in stage 2.0 (TID 75) (localhost,executor driver, partition 4, PROCESS_LOCAL, 10366 bytes) 
+26/12/22 20:45:37 INFO Executor: Running task 4.0 in stage 2.0 (TID 75)
+26/12/22 20:45:37 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 73) in 15964 ms on localhost (executor driver) (3/15)
+26/12/22 20:45:37 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2017.csv.gz, range: 0-43552197, partition values: [empty row]
+26/12/22 20:45:37 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:38 INFO Executor: Finished task 3.0 in stage 2.0 (TID 74). 1996 bytes result sent to driver
+26/12/22 20:45:38 INFO TaskSetManager: Starting task 5.0 in stage 2.0 (TID 76) (localhost,executor driver, partition 5, PROCESS_LOCAL, 10366 bytes) 
+26/12/22 20:45:38 INFO Executor: Running task 5.0 in stage 2.0 (TID 76)
+26/12/22 20:45:38 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 74) in 15391 ms on localhost (executor driver) (4/15)
+26/12/22 20:45:38 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2016.csv.gz, range: 0-42661870, partition values: [empty row]
+26/12/22 20:45:38 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:44 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2015.csv.gz, range: 0-42799351, partition values: [empty row]
+26/12/22 20:45:44 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:45 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2014.csv.gz, range: 0-42288219, partition values: [empty row]
+26/12/22 20:45:45 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:50 INFO Executor: Finished task 4.0 in stage 2.0 (TID 75). 1996 bytes result sent to driver
+26/12/22 20:45:50 INFO TaskSetManager: Starting task 6.0 in stage 2.0 (TID 77) (localhost,executor driver, partition 6, PROCESS_LOCAL, 10486 bytes) 
+26/12/22 20:45:50 INFO Executor: Running task 6.0 in stage 2.0 (TID 77)
+26/12/22 20:45:50 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 75) in 13658 ms on localhost (executor driver) (5/15)
+26/12/22 20:45:50 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2013.csv.gz, range: 0-42282841, partition values: [empty row]
+26/12/22 20:45:50 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:51 INFO Executor: Finished task 5.0 in stage 2.0 (TID 76). 2039 bytes result sent to driver
+26/12/22 20:45:51 INFO TaskSetManager: Starting task 7.0 in stage 2.0 (TID 78) (localhost,executor driver, partition 7, PROCESS_LOCAL, 10486 bytes) 
+26/12/22 20:45:51 INFO Executor: Running task 7.0 in stage 2.0 (TID 78)
+26/12/22 20:45:51 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 76) in 13404 ms on localhost (executor driver) (6/15)
+26/12/22 20:45:51 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2010.csv.gz, range: 0-39088356, partition values: [empty row]
+26/12/22 20:45:51 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:57 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2012.csv.gz, range: 0-40976857, partition values: [empty row]
+26/12/22 20:45:57 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:45:58 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2009.csv.gz, range: 0-37494667, partition values: [empty row]
+26/12/22 20:45:58 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:04 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2008.csv.gz, range: 0-33586595, partition values: [empty row]
+26/12/22 20:46:04 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:04 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2011.csv.gz, range: 0-39571451, partition values: [empty row]
+26/12/22 20:46:04 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:09 INFO Executor: Finished task 7.0 in stage 2.0 (TID 78). 1996 bytes result sent to driver
+26/12/22 20:46:09 INFO TaskSetManager: Starting task 8.0 in stage 2.0 (TID 79) (localhost,executor driver, partition 8, PROCESS_LOCAL, 10606 bytes) 
+26/12/22 20:46:09 INFO Executor: Running task 8.0 in stage 2.0 (TID 79)
+26/12/22 20:46:09 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 78) in 18038 ms on localhost (executor driver) (7/15)
+26/12/22 20:46:09 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2007.csv.gz, range: 0-27588336, partition values: [empty row]
+26/12/22 20:46:09 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:10 INFO Executor: Finished task 6.0 in stage 2.0 (TID 77). 1996 bytes result sent to driver
+26/12/22 20:46:10 INFO TaskSetManager: Starting task 9.0 in stage 2.0 (TID 80) (localhost,executor driver, partition 9, PROCESS_LOCAL, 10726 bytes) 
+26/12/22 20:46:10 INFO Executor: Running task 9.0 in stage 2.0 (TID 80)
+26/12/22 20:46:10 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 77) in 20176 ms on localhost (executor driver) (8/15)
+26/12/22 20:46:10 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2003.csv.gz, range: 0-20915741, partition values: [empty row]
+26/12/22 20:46:10 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:14 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2002.csv.gz, range: 0-20393373, partition values: [empty row]
+26/12/22 20:46:14 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:15 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2006.csv.gz, range: 0-24402592, partition values: [empty row]
+26/12/22 20:46:15 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:18 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2001.csv.gz, range: 0-20058595, partition values: [empty row]
+26/12/22 20:46:18 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:19 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2005.csv.gz, range: 0-22892425, partition values: [empty row]
+26/12/22 20:46:19 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:22 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2000.csv.gz, range: 0-20006366, partition values: [empty row]
+26/12/22 20:46:22 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:24 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_2004.csv.gz, range: 0-22138596, partition values: [empty row]
+26/12/22 20:46:24 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:25 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1999.csv.gz, range: 0-19662460, partition values: [empty row]
+26/12/22 20:46:25 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:27 INFO Executor: Finished task 8.0 in stage 2.0 (TID 79). 1996 bytes result sent to driver
+26/12/22 20:46:27 INFO TaskSetManager: Starting task 10.0 in stage 2.0 (TID 81) (localhost,executor driver, partition 10, PROCESS_LOCAL, 10726 bytes) 
+26/12/22 20:46:27 INFO Executor: Running task 10.0 in stage 2.0 (TID 81)
+26/12/22 20:46:27 INFO TaskSetManager: Finished task 8.0 in stage 2.0 (TID 79) in 17896 ms on localhost (executor driver) (9/15)
+26/12/22 20:46:27 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1998.csv.gz, range: 0-19448852, partition values: [empty row]
+26/12/22 20:46:27 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:29 INFO Executor: Finished task 9.0 in stage 2.0 (TID 80). 1996 bytes result sent to driver
+26/12/22 20:46:29 INFO TaskSetManager: Starting task 11.0 in stage 2.0 (TID 82) (localhost,executor driver, partition 11, PROCESS_LOCAL, 10846 bytes) 
+26/12/22 20:46:29 INFO Executor: Running task 11.0 in stage 2.0 (TID 82)
+26/12/22 20:46:29 INFO TaskSetManager: Finished task 9.0 in stage 2.0 (TID 80) in 18122 ms on localhost (executor driver) (10/15)
+26/12/22 20:46:29 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1993.csv.gz, range: 0-18867597, partition values: [empty row]
+26/12/22 20:46:29 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:30 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1970.csv.gz, range: 0-19440940, partition values: [empty row]
+26/12/22 20:46:30 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:32 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1982.csv.gz, range: 0-18834708, partition values: [empty row]
+26/12/22 20:46:32 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:34 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1971.csv.gz, range: 0-19188506, partition values: [empty row]
+26/12/22 20:46:34 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:35 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1984.csv.gz, range: 0-18831865, partition values: [empty row]
+26/12/22 20:46:35 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:37 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1972.csv.gz, range: 0-19068028, partition values: [empty row]
+26/12/22 20:46:37 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:38 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1992.csv.gz, range: 0-18735268, partition values: [empty row]
+26/12/22 20:46:38 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:40 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1983.csv.gz, range: 0-18954919, partition values: [empty row]
+26/12/22 20:46:40 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:41 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1994.csv.gz, range: 0-18637597, partition values: [empty row]
+26/12/22 20:46:41 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:43 INFO Executor: Finished task 10.0 in stage 2.0 (TID 81). 1996 bytes result sent to driver
+26/12/22 20:46:43 INFO TaskSetManager: Starting task 12.0 in stage 2.0 (TID 83) (localhost,executor driver, partition 12, PROCESS_LOCAL, 10846 bytes) 
+26/12/22 20:46:43 INFO Executor: Running task 12.0 in stage 2.0 (TID 83)
+26/12/22 20:46:43 INFO TaskSetManager: Finished task 10.0 in stage 2.0 (TID 81) in 16211 ms on localhost (executor driver) (11/15)
+26/12/22 20:46:43 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1990.csv.gz, range: 0-18607664, partition values: [empty row]
+26/12/22 20:46:43 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:45 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1991.csv.gz, range: 0-18633317, partition values: [empty row]
+26/12/22 20:46:45 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:47 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1986.csv.gz, range: 0-18599407, partition values: [empty row]
+26/12/22 20:46:47 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:48 INFO Executor: Finished task 11.0 in stage 2.0 (TID 82). 1996 bytes result sent to driver
+26/12/22 20:46:48 INFO TaskSetManager: Starting task 13.0 in stage 2.0 (TID 84) (localhost,executor driver, partition 13, PROCESS_LOCAL, 10846 bytes) 
+26/12/22 20:46:48 INFO Executor: Running task 13.0 in stage 2.0 (TID 84)
+26/12/22 20:46:48 INFO TaskSetManager: Finished task 11.0 in stage 2.0 (TID 82) in 19337 ms on localhost (executor driver) (12/15)
+26/12/22 20:46:48 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1974.csv.gz, range: 0-18509392, partition values: [empty row]
+26/12/22 20:46:48 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:50 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1985.csv.gz, range: 0-18594223, partition values: [empty row]
+26/12/22 20:46:50 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:51 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1997.csv.gz, range: 0-18506148, partition values: [empty row]
+26/12/22 20:46:51 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:54 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1989.csv.gz, range: 0-18581506, partition values: [empty row]
+26/12/22 20:46:54 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:55 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1975.csv.gz, range: 0-18378381, partition values: [empty row]
+26/12/22 20:46:55 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:59 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1996.csv.gz, range: 0-18568532, partition values: [empty row]
+26/12/22 20:46:59 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:46:59 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1987.csv.gz, range: 0-18370782, partition values: [empty row]
+26/12/22 20:46:59 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:03 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1973.csv.gz, range: 0-18535751, partition values: [empty row]
+26/12/22 20:47:03 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:03 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1995.csv.gz, range: 0-18354075, partition values: [empty row]
+26/12/22 20:47:03 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:07 INFO Executor: Finished task 12.0 in stage 2.0 (TID 83). 1996 bytes result sent to driver
+26/12/22 20:47:07 INFO TaskSetManager: Starting task 14.0 in stage 2.0 (TID 85) (localhost,executor driver, partition 14, PROCESS_LOCAL, 10846 bytes) 
+26/12/22 20:47:07 INFO Executor: Running task 14.0 in stage 2.0 (TID 85)
+26/12/22 20:47:07 INFO TaskSetManager: Finished task 12.0 in stage 2.0 (TID 83) in 23699 ms on localhost (executor driver) (13/15)
+26/12/22 20:47:07 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1981.csv.gz, range: 0-18202790, partition values: [empty row]
+26/12/22 20:47:07 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:07 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1988.csv.gz, range: 0-18250994, partition values: [empty row]
+26/12/22 20:47:07 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:10 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1976.csv.gz, range: 0-17908815, partition values: [empty row]
+26/12/22 20:47:10 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:11 INFO Executor: Finished task 13.0 in stage 2.0 (TID 84). 1996 bytes result sent to driver
+26/12/22 20:47:11 INFO TaskSetManager: Finished task 13.0 in stage 2.0 (TID 84) in 22891 ms on localhost (executor driver) (14/15)
+26/12/22 20:47:13 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1979.csv.gz, range: 0-17828449, partition values: [empty row]
+26/12/22 20:47:13 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:17 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1977.csv.gz, range: 0-17786520, partition values: [empty row]
+26/12/22 20:47:17 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:20 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1980.csv.gz, range: 0-17741661, partition values: [empty row]
+26/12/22 20:47:20 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:24 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/raw/us_prcp_1978.csv.gz, range: 0-17609973, partition values: [empty row]
+26/12/22 20:47:24 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/22 20:47:26 INFO Executor: Finished task 14.0 in stage 2.0 (TID 85). 1996 bytes result sent to driver
+26/12/22 20:47:26 INFO TaskSetManager: Finished task 14.0 in stage 2.0 (TID 85) in 19331 ms on localhost (executor driver) (15/15)
+26/12/22 20:47:26 INFO TaskSchedulerImpl: Removed TaskSet 2.0 whose tasks have all completed, from pool 
+26/12/22 20:47:26 INFO DAGScheduler: ShuffleMapStage 2 (first at /home/sam/winter/rain-check/spark/to_parquet.py:38) finished in 145647 ms
+26/12/22 20:47:26 INFO DAGScheduler: looking for newly runnable stages
+26/12/22 20:47:26 INFO DAGScheduler: running: HashSet()
+26/12/22 20:47:26 INFO DAGScheduler: waiting: HashSet()
+26/12/22 20:47:26 INFO DAGScheduler: failed: HashSet()
+26/12/22 20:47:26 INFO CodeGenerator: Code generated in 17.936559 ms
+26/12/22 20:47:26 INFO SparkContext: Starting job: first at /home/sam/winter/rain-check/spark/to_parquet.py:38
+26/12/22 20:47:26 INFO DAGScheduler: Got job 3 (first at /home/sam/winter/rain-check/spark/to_parquet.py:38) with 1 output partitions
+26/12/22 20:47:26 INFO DAGScheduler: Final stage: ResultStage 4 (first at /home/sam/winter/rain-check/spark/to_parquet.py:38)
+26/12/22 20:47:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 3)
+26/12/22 20:47:26 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:47:26 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[12] at first at /home/sam/winter/rain-check/spark/to_parquet.py:38), which has no missing parents
+26/12/22 20:47:26 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 16.3 KiB, free 479.7 MiB)
+26/12/22 20:47:26 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 7.2 KiB, free 479.7 MiB)
+26/12/22 20:47:26 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:47:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 4 (MapPartitionsRDD[12] at first at /home/sam/winter/rain-check/spark/to_parquet.py:38) (first 15 tasks are for partitions Vector(0))
+26/12/22 20:47:26 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
+26/12/22 20:47:26 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 86) (localhost,executor driver, partition 0, NODE_LOCAL, 9631 bytes) 
+26/12/22 20:47:26 INFO Executor: Running task 0.0 in stage 4.0 (TID 86)
+26/12/22 20:47:27 INFO ShuffleBlockFetcherIterator: Getting 15 (1128.0 B) non-empty blocks including 15 (1128.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/22 20:47:27 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 17 ms
+26/12/22 20:47:27 INFO CodeGenerator: Code generated in 19.681833 ms
+26/12/22 20:47:27 INFO Executor: Finished task 0.0 in stage 4.0 (TID 86). 3995 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 86) in 98 ms on localhost (executor driver) (1/1)
+26/12/22 20:47:27 INFO TaskSchedulerImpl: Removed TaskSet 4.0 whose tasks have all completed, from pool 
+26/12/22 20:47:27 INFO DAGScheduler: ResultStage 4 (first at /home/sam/winter/rain-check/spark/to_parquet.py:38) finished in 108 ms
+26/12/22 20:47:27 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/22 20:47:27 INFO TaskSchedulerImpl: Canceling stage 4
+26/12/22 20:47:27 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished
+26/12/22 20:47:27 INFO DAGScheduler: Job 3 finished: first at /home/sam/winter/rain-check/spark/to_parquet.py:38, took 119.62956 ms
+26/12/22 20:47:27 INFO HadoopFSUtils: Listing leaf files and directories in parallel under56 paths. The first several paths are: file:/home/sam/winter/rain-check/data/lake/prcp/year=1999, file:/home/sam/winter/rain-check/data/lake/prcp/year=1993, file:/home/sam/winter/rain-check/data/lake/prcp/year=1988, file:/home/sam/winter/rain-check/data/lake/prcp/year=1975, file:/home/sam/winter/rain-check/data/lake/prcp/year=1970, file:/home/sam/winter/rain-check/data/lake/prcp/year=1981, file:/home/sam/winter/rain-check/data/lake/prcp/year=2025, file:/home/sam/winter/rain-check/data/lake/prcp/year=1997, file:/home/sam/winter/rain-check/data/lake/prcp/year=2009, file:/home/sam/winter/rain-check/data/lake/prcp/year=2021.
+26/12/22 20:47:27 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/22 20:47:27 INFO DAGScheduler: Got job 4 (parquet at NativeMethodAccessorImpl.java:0) with 56 output partitions
+26/12/22 20:47:27 INFO DAGScheduler: Final stage: ResultStage 5 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/22 20:47:27 INFO DAGScheduler: Parents of final stage: List()
+26/12/22 20:47:27 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:47:27 INFO DAGScheduler: Submitting ResultStage 5 (MapPartitionsRDD[14] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/22 20:47:27 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 114.3 KiB, free 479.6 MiB)
+26/12/22 20:47:27 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 41.0 KiB, free 479.5 MiB)
+26/12/22 20:47:27 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:47:27 INFO DAGScheduler: Submitting 56 missing tasks from ResultStage 5 (MapPartitionsRDD[14] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/22 20:47:27 INFO TaskSchedulerImpl: Adding task set 5.0 with 56 tasks resource profile 0
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 87) (localhost,executor driver, partition 0, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 88) (localhost,executor driver, partition 1, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 0.0 in stage 5.0 (TID 87)
+26/12/22 20:47:27 INFO Executor: Running task 1.0 in stage 5.0 (TID 88)
+26/12/22 20:47:27 INFO Executor: Finished task 0.0 in stage 5.0 (TID 87). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 89) (localhost,executor driver, partition 2, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 87) in 53 ms on localhost (executor driver) (1/56)
+26/12/22 20:47:27 INFO Executor: Running task 2.0 in stage 5.0 (TID 89)
+26/12/22 20:47:27 INFO Executor: Finished task 1.0 in stage 5.0 (TID 88). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 90) (localhost,executor driver, partition 3, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 88) in 55 ms on localhost (executor driver) (2/56)
+26/12/22 20:47:27 INFO Executor: Running task 3.0 in stage 5.0 (TID 90)
+26/12/22 20:47:27 INFO Executor: Finished task 2.0 in stage 5.0 (TID 89). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 4.0 in stage 5.0 (TID 91) (localhost,executor driver, partition 4, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 4.0 in stage 5.0 (TID 91)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 89) in 36 ms on localhost (executor driver) (3/56)
+26/12/22 20:47:27 INFO Executor: Finished task 3.0 in stage 5.0 (TID 90). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 5.0 in stage 5.0 (TID 92) (localhost,executor driver, partition 5, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 5.0 in stage 5.0 (TID 92)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 90) in 49 ms on localhost (executor driver) (4/56)
+26/12/22 20:47:27 INFO Executor: Finished task 4.0 in stage 5.0 (TID 91). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 6.0 in stage 5.0 (TID 93) (localhost,executor driver, partition 6, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 6.0 in stage 5.0 (TID 93)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 4.0 in stage 5.0 (TID 91) in 32 ms on localhost (executor driver) (5/56)
+26/12/22 20:47:27 INFO Executor: Finished task 5.0 in stage 5.0 (TID 92). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 7.0 in stage 5.0 (TID 94) (localhost,executor driver, partition 7, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 7.0 in stage 5.0 (TID 94)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 5.0 in stage 5.0 (TID 92) in 50 ms on localhost (executor driver) (6/56)
+26/12/22 20:47:27 INFO Executor: Finished task 6.0 in stage 5.0 (TID 93). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 8.0 in stage 5.0 (TID 95) (localhost,executor driver, partition 8, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 8.0 in stage 5.0 (TID 95)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 6.0 in stage 5.0 (TID 93) in 54 ms on localhost (executor driver) (7/56)
+26/12/22 20:47:27 INFO Executor: Finished task 7.0 in stage 5.0 (TID 94). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 9.0 in stage 5.0 (TID 96) (localhost,executor driver, partition 9, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 7.0 in stage 5.0 (TID 94) in 52 ms on localhost (executor driver) (8/56)
+26/12/22 20:47:27 INFO Executor: Running task 9.0 in stage 5.0 (TID 96)
+26/12/22 20:47:27 INFO Executor: Finished task 8.0 in stage 5.0 (TID 95). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 10.0 in stage 5.0 (TID 97) (localhost,executor driver, partition 10, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 10.0 in stage 5.0 (TID 97)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 8.0 in stage 5.0 (TID 95) in 46 ms on localhost (executor driver) (9/56)
+26/12/22 20:47:27 INFO Executor: Finished task 9.0 in stage 5.0 (TID 96). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 11.0 in stage 5.0 (TID 98) (localhost,executor driver, partition 11, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 11.0 in stage 5.0 (TID 98)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 9.0 in stage 5.0 (TID 96) in 54 ms on localhost (executor driver) (10/56)
+26/12/22 20:47:27 INFO Executor: Finished task 10.0 in stage 5.0 (TID 97). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 12.0 in stage 5.0 (TID 99) (localhost,executor driver, partition 12, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 12.0 in stage 5.0 (TID 99)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 10.0 in stage 5.0 (TID 97) in 60 ms on localhost (executor driver) (11/56)
+26/12/22 20:47:27 INFO Executor: Finished task 11.0 in stage 5.0 (TID 98). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 13.0 in stage 5.0 (TID 100) (localhost,executor driver, partition 13, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 13.0 in stage 5.0 (TID 100)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 11.0 in stage 5.0 (TID 98) in 58 ms on localhost (executor driver) (12/56)
+26/12/22 20:47:27 INFO Executor: Finished task 12.0 in stage 5.0 (TID 99). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 14.0 in stage 5.0 (TID 101) (localhost,executor driver, partition 14, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 14.0 in stage 5.0 (TID 101)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 12.0 in stage 5.0 (TID 99) in 46 ms on localhost (executor driver) (13/56)
+26/12/22 20:47:27 INFO Executor: Finished task 14.0 in stage 5.0 (TID 101). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 15.0 in stage 5.0 (TID 102) (localhost,executor driver, partition 15, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 15.0 in stage 5.0 (TID 102)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 14.0 in stage 5.0 (TID 101) in 42 ms on localhost (executor driver) (14/56)
+26/12/22 20:47:27 INFO Executor: Finished task 13.0 in stage 5.0 (TID 100). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 16.0 in stage 5.0 (TID 103) (localhost,executor driver, partition 16, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 16.0 in stage 5.0 (TID 103)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 13.0 in stage 5.0 (TID 100) in 51 ms on localhost (executor driver) (15/56)
+26/12/22 20:47:27 INFO Executor: Finished task 16.0 in stage 5.0 (TID 103). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 17.0 in stage 5.0 (TID 104) (localhost,executor driver, partition 17, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Finished task 15.0 in stage 5.0 (TID 102). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO Executor: Running task 17.0 in stage 5.0 (TID 104)
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 18.0 in stage 5.0 (TID 105) (localhost,executor driver, partition 18, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 16.0 in stage 5.0 (TID 103) in 53 ms on localhost (executor driver) (16/56)
+26/12/22 20:47:27 INFO Executor: Running task 18.0 in stage 5.0 (TID 105)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 15.0 in stage 5.0 (TID 102) in 57 ms on localhost (executor driver) (17/56)
+26/12/22 20:47:27 INFO Executor: Finished task 17.0 in stage 5.0 (TID 104). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 19.0 in stage 5.0 (TID 106) (localhost,executor driver, partition 19, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 19.0 in stage 5.0 (TID 106)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 17.0 in stage 5.0 (TID 104) in 41 ms on localhost (executor driver) (18/56)
+26/12/22 20:47:27 INFO Executor: Finished task 18.0 in stage 5.0 (TID 105). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 20.0 in stage 5.0 (TID 107) (localhost,executor driver, partition 20, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 20.0 in stage 5.0 (TID 107)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 18.0 in stage 5.0 (TID 105) in 41 ms on localhost (executor driver) (19/56)
+26/12/22 20:47:27 INFO Executor: Finished task 20.0 in stage 5.0 (TID 107). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 21.0 in stage 5.0 (TID 108) (localhost,executor driver, partition 21, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 21.0 in stage 5.0 (TID 108)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 20.0 in stage 5.0 (TID 107) in 24 ms on localhost (executor driver) (20/56)
+26/12/22 20:47:27 INFO Executor: Finished task 19.0 in stage 5.0 (TID 106). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 22.0 in stage 5.0 (TID 109) (localhost,executor driver, partition 22, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 19.0 in stage 5.0 (TID 106) in 46 ms on localhost (executor driver) (21/56)
+26/12/22 20:47:27 INFO Executor: Running task 22.0 in stage 5.0 (TID 109)
+26/12/22 20:47:27 INFO Executor: Finished task 21.0 in stage 5.0 (TID 108). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 23.0 in stage 5.0 (TID 110) (localhost,executor driver, partition 23, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 23.0 in stage 5.0 (TID 110)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 21.0 in stage 5.0 (TID 108) in 36 ms on localhost (executor driver) (22/56)
+26/12/22 20:47:27 INFO Executor: Finished task 22.0 in stage 5.0 (TID 109). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 24.0 in stage 5.0 (TID 111) (localhost,executor driver, partition 24, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 24.0 in stage 5.0 (TID 111)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 22.0 in stage 5.0 (TID 109) in 27 ms on localhost (executor driver) (23/56)
+26/12/22 20:47:27 INFO Executor: Finished task 23.0 in stage 5.0 (TID 110). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 25.0 in stage 5.0 (TID 112) (localhost,executor driver, partition 25, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 25.0 in stage 5.0 (TID 112)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 23.0 in stage 5.0 (TID 110) in 27 ms on localhost (executor driver) (24/56)
+26/12/22 20:47:27 INFO Executor: Finished task 24.0 in stage 5.0 (TID 111). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 26.0 in stage 5.0 (TID 113) (localhost,executor driver, partition 26, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 26.0 in stage 5.0 (TID 113)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 24.0 in stage 5.0 (TID 111) in 20 ms on localhost (executor driver) (25/56)
+26/12/22 20:47:27 INFO Executor: Finished task 25.0 in stage 5.0 (TID 112). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 27.0 in stage 5.0 (TID 114) (localhost,executor driver, partition 27, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 27.0 in stage 5.0 (TID 114)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 25.0 in stage 5.0 (TID 112) in 31 ms on localhost (executor driver) (26/56)
+26/12/22 20:47:27 INFO Executor: Finished task 26.0 in stage 5.0 (TID 113). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 28.0 in stage 5.0 (TID 115) (localhost,executor driver, partition 28, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 28.0 in stage 5.0 (TID 115)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 26.0 in stage 5.0 (TID 113) in 30 ms on localhost (executor driver) (27/56)
+26/12/22 20:47:27 INFO Executor: Finished task 27.0 in stage 5.0 (TID 114). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO Executor: Finished task 28.0 in stage 5.0 (TID 115). 2814 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 29.0 in stage 5.0 (TID 116) (localhost,executor driver, partition 29, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 29.0 in stage 5.0 (TID 116)
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 30.0 in stage 5.0 (TID 117) (localhost,executor driver, partition 30, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 27.0 in stage 5.0 (TID 114) in 24 ms on localhost (executor driver) (28/56)
+26/12/22 20:47:27 INFO Executor: Running task 30.0 in stage 5.0 (TID 117)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 28.0 in stage 5.0 (TID 115) in 23 ms on localhost (executor driver) (29/56)
+26/12/22 20:47:27 INFO Executor: Finished task 29.0 in stage 5.0 (TID 116). 2814 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 31.0 in stage 5.0 (TID 118) (localhost,executor driver, partition 31, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 31.0 in stage 5.0 (TID 118)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 29.0 in stage 5.0 (TID 116) in 15 ms on localhost (executor driver) (30/56)
+26/12/22 20:47:27 INFO Executor: Finished task 30.0 in stage 5.0 (TID 117). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 32.0 in stage 5.0 (TID 119) (localhost,executor driver, partition 32, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 32.0 in stage 5.0 (TID 119)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 30.0 in stage 5.0 (TID 117) in 25 ms on localhost (executor driver) (31/56)
+26/12/22 20:47:27 INFO Executor: Finished task 31.0 in stage 5.0 (TID 118). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 33.0 in stage 5.0 (TID 120) (localhost,executor driver, partition 33, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 33.0 in stage 5.0 (TID 120)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 31.0 in stage 5.0 (TID 118) in 19 ms on localhost (executor driver) (32/56)
+26/12/22 20:47:27 INFO Executor: Finished task 33.0 in stage 5.0 (TID 120). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO Executor: Finished task 32.0 in stage 5.0 (TID 119). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 34.0 in stage 5.0 (TID 121) (localhost,executor driver, partition 34, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 34.0 in stage 5.0 (TID 121)
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 35.0 in stage 5.0 (TID 122) (localhost,executor driver, partition 35, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 32.0 in stage 5.0 (TID 119) in 26 ms on localhost (executor driver) (33/56)
+26/12/22 20:47:27 INFO Executor: Running task 35.0 in stage 5.0 (TID 122)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 33.0 in stage 5.0 (TID 120) in 20 ms on localhost (executor driver) (34/56)
+26/12/22 20:47:27 INFO Executor: Finished task 35.0 in stage 5.0 (TID 122). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 36.0 in stage 5.0 (TID 123) (localhost,executor driver, partition 36, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 36.0 in stage 5.0 (TID 123)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 35.0 in stage 5.0 (TID 122) in 16 ms on localhost (executor driver) (35/56)
+26/12/22 20:47:27 INFO Executor: Finished task 34.0 in stage 5.0 (TID 121). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 37.0 in stage 5.0 (TID 124) (localhost,executor driver, partition 37, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 37.0 in stage 5.0 (TID 124)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 34.0 in stage 5.0 (TID 121) in 28 ms on localhost (executor driver) (36/56)
+26/12/22 20:47:27 INFO Executor: Finished task 36.0 in stage 5.0 (TID 123). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 38.0 in stage 5.0 (TID 125) (localhost,executor driver, partition 38, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 38.0 in stage 5.0 (TID 125)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 36.0 in stage 5.0 (TID 123) in 25 ms on localhost (executor driver) (37/56)
+26/12/22 20:47:27 INFO Executor: Finished task 37.0 in stage 5.0 (TID 124). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 39.0 in stage 5.0 (TID 126) (localhost,executor driver, partition 39, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 39.0 in stage 5.0 (TID 126)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 37.0 in stage 5.0 (TID 124) in 16 ms on localhost (executor driver) (38/56)
+26/12/22 20:47:27 INFO Executor: Finished task 38.0 in stage 5.0 (TID 125). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 40.0 in stage 5.0 (TID 127) (localhost,executor driver, partition 40, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Finished task 39.0 in stage 5.0 (TID 126). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO Executor: Running task 40.0 in stage 5.0 (TID 127)
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 41.0 in stage 5.0 (TID 128) (localhost,executor driver, partition 41, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 38.0 in stage 5.0 (TID 125) in 25 ms on localhost (executor driver) (39/56)
+26/12/22 20:47:27 INFO Executor: Running task 41.0 in stage 5.0 (TID 128)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 39.0 in stage 5.0 (TID 126) in 23 ms on localhost (executor driver) (40/56)
+26/12/22 20:47:27 INFO Executor: Finished task 40.0 in stage 5.0 (TID 127). 2943 bytes result sent to driver
+26/12/22 20:47:27 INFO Executor: Finished task 41.0 in stage 5.0 (TID 128). 2900 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 42.0 in stage 5.0 (TID 129) (localhost,executor driver, partition 42, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 42.0 in stage 5.0 (TID 129)
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 43.0 in stage 5.0 (TID 130) (localhost,executor driver, partition 43, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 40.0 in stage 5.0 (TID 127) in 29 ms on localhost (executor driver) (41/56)
+26/12/22 20:47:27 INFO Executor: Running task 43.0 in stage 5.0 (TID 130)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 41.0 in stage 5.0 (TID 128) in 28 ms on localhost (executor driver) (42/56)
+26/12/22 20:47:27 INFO Executor: Finished task 42.0 in stage 5.0 (TID 129). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO Executor: Finished task 43.0 in stage 5.0 (TID 130). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 44.0 in stage 5.0 (TID 131) (localhost,executor driver, partition 44, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 44.0 in stage 5.0 (TID 131)
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 45.0 in stage 5.0 (TID 132) (localhost,executor driver, partition 45, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 43.0 in stage 5.0 (TID 130) in 23 ms on localhost (executor driver) (43/56)
+26/12/22 20:47:27 INFO Executor: Running task 45.0 in stage 5.0 (TID 132)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 42.0 in stage 5.0 (TID 129) in 25 ms on localhost (executor driver) (44/56)
+26/12/22 20:47:27 INFO Executor: Finished task 44.0 in stage 5.0 (TID 131). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 46.0 in stage 5.0 (TID 133) (localhost,executor driver, partition 46, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Finished task 45.0 in stage 5.0 (TID 132). 2814 bytes result sent to driver
+26/12/22 20:47:27 INFO Executor: Running task 46.0 in stage 5.0 (TID 133)
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 47.0 in stage 5.0 (TID 134) (localhost,executor driver, partition 47, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 44.0 in stage 5.0 (TID 131) in 14 ms on localhost (executor driver) (45/56)
+26/12/22 20:47:27 INFO Executor: Running task 47.0 in stage 5.0 (TID 134)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 45.0 in stage 5.0 (TID 132) in 14 ms on localhost (executor driver) (46/56)
+26/12/22 20:47:27 INFO Executor: Finished task 46.0 in stage 5.0 (TID 133). 2814 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 48.0 in stage 5.0 (TID 135) (localhost,executor driver, partition 48, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 48.0 in stage 5.0 (TID 135)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 46.0 in stage 5.0 (TID 133) in 15 ms on localhost (executor driver) (47/56)
+26/12/22 20:47:27 INFO Executor: Finished task 47.0 in stage 5.0 (TID 134). 2857 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 49.0 in stage 5.0 (TID 136) (localhost,executor driver, partition 49, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 49.0 in stage 5.0 (TID 136)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 47.0 in stage 5.0 (TID 134) in 24 ms on localhost (executor driver) (48/56)
+26/12/22 20:47:27 INFO Executor: Finished task 48.0 in stage 5.0 (TID 135). 2814 bytes result sent to driver
+26/12/22 20:47:27 INFO TaskSetManager: Starting task 50.0 in stage 5.0 (TID 137) (localhost,executor driver, partition 50, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:27 INFO Executor: Running task 50.0 in stage 5.0 (TID 137)
+26/12/22 20:47:27 INFO TaskSetManager: Finished task 48.0 in stage 5.0 (TID 135) in 18 ms on localhost (executor driver) (49/56)
+26/12/22 20:47:28 INFO Executor: Finished task 49.0 in stage 5.0 (TID 136). 2857 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 51.0 in stage 5.0 (TID 138) (localhost,executor driver, partition 51, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 51.0 in stage 5.0 (TID 138)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 49.0 in stage 5.0 (TID 136) in 22 ms on localhost (executor driver) (50/56)
+26/12/22 20:47:28 INFO Executor: Finished task 50.0 in stage 5.0 (TID 137). 2857 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 52.0 in stage 5.0 (TID 139) (localhost,executor driver, partition 52, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 52.0 in stage 5.0 (TID 139)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 50.0 in stage 5.0 (TID 137) in 17 ms on localhost (executor driver) (51/56)
+26/12/22 20:47:28 INFO Executor: Finished task 52.0 in stage 5.0 (TID 139). 2943 bytes result sent to driver
+26/12/22 20:47:28 INFO Executor: Finished task 51.0 in stage 5.0 (TID 138). 2943 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 53.0 in stage 5.0 (TID 140) (localhost,executor driver, partition 53, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 53.0 in stage 5.0 (TID 140)
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 54.0 in stage 5.0 (TID 141) (localhost,executor driver, partition 54, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 52.0 in stage 5.0 (TID 139) in 21 ms on localhost (executor driver) (52/56)
+26/12/22 20:47:28 INFO Executor: Running task 54.0 in stage 5.0 (TID 141)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 51.0 in stage 5.0 (TID 138) in 25 ms on localhost (executor driver) (53/56)
+26/12/22 20:47:28 INFO Executor: Finished task 54.0 in stage 5.0 (TID 141). 2857 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 55.0 in stage 5.0 (TID 142) (localhost,executor driver, partition 55, PROCESS_LOCAL, 9871 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 55.0 in stage 5.0 (TID 142)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 54.0 in stage 5.0 (TID 141) in 14 ms on localhost (executor driver) (54/56)
+26/12/22 20:47:28 INFO Executor: Finished task 53.0 in stage 5.0 (TID 140). 2857 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 53.0 in stage 5.0 (TID 140) in 16 ms on localhost (executor driver) (55/56)
+26/12/22 20:47:28 INFO Executor: Finished task 55.0 in stage 5.0 (TID 142). 2814 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 55.0 in stage 5.0 (TID 142) in 12 ms on localhost (executor driver) (56/56)
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Removed TaskSet 5.0 whose tasks have all completed, from pool 
+26/12/22 20:47:28 INFO DAGScheduler: ResultStage 5 (parquet at NativeMethodAccessorImpl.java:0) finished in 880 ms
+26/12/22 20:47:28 INFO DAGScheduler: Job 4 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Canceling stage 5
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Killing all running tasks in stage 5: Stage finished
+26/12/22 20:47:28 INFO DAGScheduler: Job 4 finished: parquet at NativeMethodAccessorImpl.java:0, took 883.143736 ms
+26/12/22 20:47:28 INFO InMemoryFileIndex: It took 946 ms to list leaf files for 1 paths.
+26/12/22 20:47:28 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/22 20:47:28 INFO DAGScheduler: Got job 5 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/22 20:47:28 INFO DAGScheduler: Final stage: ResultStage 6 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/22 20:47:28 INFO DAGScheduler: Parents of final stage: List()
+26/12/22 20:47:28 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:47:28 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[16] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 114.9 KiB, free 479.5 MiB)
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 41.4 KiB, free 479.4 MiB)
+26/12/22 20:47:28 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:47:28 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 6 (MapPartitionsRDD[16] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Adding task set 6.0 with 1 tasks resource profile 0
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 143) (localhost,executor driver, partition 0, PROCESS_LOCAL, 9913 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 0.0 in stage 6.0 (TID 143)
+26/12/22 20:47:28 INFO Executor: Finished task 0.0 in stage 6.0 (TID 143). 2374 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 143) in 56 ms on localhost (executor driver) (1/1)
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Removed TaskSet 6.0 whose tasks have all completed, from pool 
+26/12/22 20:47:28 INFO DAGScheduler: ResultStage 6 (parquet at NativeMethodAccessorImpl.java:0) finished in 71 ms
+26/12/22 20:47:28 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Canceling stage 6
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Killing all running tasks in stage 6: Stage finished
+26/12/22 20:47:28 INFO DAGScheduler: Job 5 finished: parquet at NativeMethodAccessorImpl.java:0, took 72.681682 ms
+26/12/22 20:47:28 INFO DataSourceStrategy: Pruning directories with: Set(isnotnull(year#52), (year#52 >= 1970), (year#52 <= 2025))
+26/12/22 20:47:28 INFO FileSourceStrategy: Pushed Filters: 
+26/12/22 20:47:28 INFO FileSourceStrategy: Post-Scan Filters: Set()
+26/12/22 20:47:28 INFO CodeGenerator: Code generated in 19.141044 ms
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 215.9 KiB, free 479.2 MiB)
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 39.1 KiB, free 479.2 MiB)
+26/12/22 20:47:28 INFO SparkContext: Created broadcast 8 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+26/12/22 20:47:28 INFO InMemoryFileIndex: Selected 56 partitions out of 56, pruned 0.0 partitions.
+26/12/22 20:47:28 INFO FileSourceScanExec: Planning scan with bin packing, max size: 134217728 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/22 20:47:28 INFO DAGScheduler: Registering RDD 20 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 1
+26/12/22 20:47:28 INFO DAGScheduler: Got map stage job 6 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 8 output partitions
+26/12/22 20:47:28 INFO DAGScheduler: Final stage: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+26/12/22 20:47:28 INFO DAGScheduler: Parents of final stage: List()
+26/12/22 20:47:28 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:47:28 INFO DAGScheduler: Submitting ShuffleMapStage 7 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 19.2 KiB, free 479.1 MiB)
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 8.6 KiB, free 479.1 MiB)
+26/12/22 20:47:28 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:47:28 INFO DAGScheduler: Submitting 8 missing tasks from ShuffleMapStage 7 (MapPartitionsRDD[20] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Adding task set 7.0 with 8 tasks resource profile 0
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 144) (localhost,executor driver, partition 0, PROCESS_LOCAL, 10927 bytes) 
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 1.0 in stage 7.0 (TID 145) (localhost,executor driver, partition 1, PROCESS_LOCAL, 11130 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 0.0 in stage 7.0 (TID 144)
+26/12/22 20:47:28 INFO Executor: Running task 1.0 in stage 7.0 (TID 145)
+26/12/22 20:47:28 INFO CodeGenerator: Code generated in 17.153282 ms
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2025/part-00000-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-33921658, partition values: [2025]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2021/part-00001-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-23963714, partition values: [2021]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2012/part-00006-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-27499207, partition values: [2012]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2022/part-00002-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-23740121, partition values: [2022]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2024/part-00000-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-26139907, partition values: [2024]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2020/part-00002-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-23156268, partition values: [2020]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2019/part-00003-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-22382787, partition values: [2019]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2023/part-00001-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-24793867, partition values: [2023]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2018/part-00003-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-21935037, partition values: [2018]
+26/12/22 20:47:28 INFO Executor: Finished task 0.0 in stage 7.0 (TID 144). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 2.0 in stage 7.0 (TID 146) (localhost,executor driver, partition 2, PROCESS_LOCAL, 11130 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 2.0 in stage 7.0 (TID 146)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 144) in 149 ms on localhost (executor driver) (1/8)
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2017/part-00004-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-21409846, partition values: [2017]
+26/12/22 20:47:28 INFO Executor: Finished task 1.0 in stage 7.0 (TID 145). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 3.0 in stage 7.0 (TID 147) (localhost,executor driver, partition 3, PROCESS_LOCAL, 11536 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 3.0 in stage 7.0 (TID 147)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 1.0 in stage 7.0 (TID 145) in 155 ms on localhost (executor driver) (2/8)
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2011/part-00006-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-20057573, partition values: [2011]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2015/part-00004-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-21154285, partition values: [2015]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2010/part-00007-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-18995804, partition values: [2010]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2016/part-00005-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-21067534, partition values: [2016]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2009/part-00007-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-18047089, partition values: [2009]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2014/part-00005-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-20963301, partition values: [2014]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2008/part-00007-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-16166135, partition values: [2008]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2013/part-00006-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-20738262, partition values: [2013]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2007/part-00008-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-12850137, partition values: [2007]
+26/12/22 20:47:28 INFO Executor: Finished task 2.0 in stage 7.0 (TID 146). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 4.0 in stage 7.0 (TID 148) (localhost,executor driver, partition 4, PROCESS_LOCAL, 12145 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 4.0 in stage 7.0 (TID 148)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 2.0 in stage 7.0 (TID 146) in 45 ms on localhost (executor driver) (3/8)
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2006/part-00008-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-11093202, partition values: [2006]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2004/part-00008-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-9694853, partition values: [2004]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2005/part-00008-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-10313042, partition values: [2005]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2003/part-00009-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-9374989, partition values: [2003]
+26/12/22 20:47:28 INFO Executor: Finished task 3.0 in stage 7.0 (TID 147). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 5.0 in stage 7.0 (TID 149) (localhost,executor driver, partition 5, PROCESS_LOCAL, 12348 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 5.0 in stage 7.0 (TID 149)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 3.0 in stage 7.0 (TID 147) in 55 ms on localhost (executor driver) (4/8)
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1998/part-00010-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8210983, partition values: [1998]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1999/part-00009-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8879666, partition values: [1999]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1989/part-00012-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8166469, partition values: [1989]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2002/part-00009-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8859571, partition values: [2002]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1982/part-00011-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8145757, partition values: [1982]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2001/part-00009-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8746722, partition values: [2001]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1974/part-00013-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8031908, partition values: [1974]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1986/part-00012-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8014112, partition values: [1986]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1970/part-00010-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8691905, partition values: [1970]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1973/part-00012-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8003501, partition values: [1973]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1972/part-00010-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8563096, partition values: [1972]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1977/part-00014-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7979149, partition values: [1977]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=2000/part-00009-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8401660, partition values: [2000]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1997/part-00013-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7965684, partition values: [1997]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1987/part-00013-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7961113, partition values: [1987]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1971/part-00010-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8377234, partition values: [1971]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1975/part-00013-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7946656, partition values: [1975]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1992/part-00011-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-8226272, partition values: [1992]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1983/part-00010-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7928108, partition values: [1983]
+26/12/22 20:47:28 INFO Executor: Finished task 4.0 in stage 7.0 (TID 148). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 6.0 in stage 7.0 (TID 150) (localhost,executor driver, partition 6, PROCESS_LOCAL, 12348 bytes) 
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 4.0 in stage 7.0 (TID 148) in 72 ms on localhost (executor driver) (5/8)
+26/12/22 20:47:28 INFO Executor: Running task 6.0 in stage 7.0 (TID 150)
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1991/part-00011-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7903081, partition values: [1991]
+26/12/22 20:47:28 INFO Executor: Finished task 5.0 in stage 7.0 (TID 149). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 7.0 in stage 7.0 (TID 151) (localhost,executor driver, partition 7, PROCESS_LOCAL, 10724 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 7.0 in stage 7.0 (TID 151)
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 5.0 in stage 7.0 (TID 149) in 60 ms on localhost (executor driver) (6/8)
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1976/part-00014-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-6866321, partition values: [1976]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1993/part-00011-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7887075, partition values: [1993]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1980/part-00014-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-6770881, partition values: [1980]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1981/part-00014-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7786918, partition values: [1981]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1978/part-00014-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-6701635, partition values: [1978]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1994/part-00011-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7711622, partition values: [1994]
+26/12/22 20:47:28 INFO Executor: Finished task 7.0 in stage 7.0 (TID 151). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 7.0 in stage 7.0 (TID 151) in 20 ms on localhost (executor driver) (7/8)
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1984/part-00011-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7696976, partition values: [1984]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1990/part-00012-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7687102, partition values: [1990]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1996/part-00012-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7677866, partition values: [1996]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1988/part-00013-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7501627, partition values: [1988]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1985/part-00012-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7501270, partition values: [1985]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1995/part-00013-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7494509, partition values: [1995]
+26/12/22 20:47:28 INFO FileScanRDD: Reading File path: file:///home/sam/winter/rain-check/data/lake/prcp/year=1979/part-00014-d5eed778-e777-4151-b93b-6bad76c19fc8.c000.zstd.parquet, range: 0-7139378, partition values: [1979]
+26/12/22 20:47:28 INFO Executor: Finished task 6.0 in stage 7.0 (TID 150). 2137 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 6.0 in stage 7.0 (TID 150) in 71 ms on localhost (executor driver) (8/8)
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Removed TaskSet 7.0 whose tasks have all completed, from pool 
+26/12/22 20:47:28 INFO DAGScheduler: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 348 ms
+26/12/22 20:47:28 INFO DAGScheduler: looking for newly runnable stages
+26/12/22 20:47:28 INFO DAGScheduler: running: HashSet()
+26/12/22 20:47:28 INFO DAGScheduler: waiting: HashSet()
+26/12/22 20:47:28 INFO DAGScheduler: failed: HashSet()
+26/12/22 20:47:28 INFO CodeGenerator: Code generated in 12.039981 ms
+26/12/22 20:47:28 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+26/12/22 20:47:28 INFO DAGScheduler: Got job 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+26/12/22 20:47:28 INFO DAGScheduler: Final stage: ResultStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+26/12/22 20:47:28 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 8)
+26/12/22 20:47:28 INFO DAGScheduler: Missing parents: List()
+26/12/22 20:47:28 INFO DAGScheduler: Submitting ResultStage 9 (MapPartitionsRDD[23] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 13.6 KiB, free 479.4 MiB)
+26/12/22 20:47:28 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 6.5 KiB, free 479.4 MiB)
+26/12/22 20:47:28 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1676
+26/12/22 20:47:28 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 9 (MapPartitionsRDD[23] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Adding task set 9.0 with 1 tasks resource profile 0
+26/12/22 20:47:28 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 152) (localhost,executor driver, partition 0, NODE_LOCAL, 9631 bytes) 
+26/12/22 20:47:28 INFO Executor: Running task 0.0 in stage 9.0 (TID 152)
+26/12/22 20:47:28 INFO ShuffleBlockFetcherIterator: Getting 8 (480.0 B) non-empty blocks including 8 (480.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/22 20:47:28 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/22 20:47:28 INFO CodeGenerator: Code generated in 9.768464 ms
+26/12/22 20:47:28 INFO Executor: Finished task 0.0 in stage 9.0 (TID 152). 3895 bytes result sent to driver
+26/12/22 20:47:28 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 152) in 17 ms on localhost (executor driver) (1/1)
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool 
+26/12/22 20:47:28 INFO DAGScheduler: ResultStage 9 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 26 ms
+26/12/22 20:47:28 INFO DAGScheduler: Job 7 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Canceling stage 9
+26/12/22 20:47:28 INFO TaskSchedulerImpl: Killing all running tasks in stage 9: Stage finished
+26/12/22 20:47:28 INFO DAGScheduler: Job 7 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 27.004988 ms
+{"rows_in": 245679322, "rows_failed_quality": 209087, "trace_rows": 12153526, "rows_out": 245470235, "seconds": 744.7, "years": "1970-2025", "master": "local[2]"}
+26/12/22 20:47:28 INFO SparkContext: Invoking stop() from shutdown hook
+26/12/22 20:47:28 INFO SparkContext: SparkContext is stopping with exitCode 0 from run at Executors.java:572.
+26/12/22 20:47:28 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/22 20:47:28 INFO MemoryStore: MemoryStore cleared
+26/12/22 20:47:28 INFO BlockManager: BlockManager stopped
+26/12/22 20:47:28 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/22 20:47:28 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/22 20:47:28 INFO SparkContext: Successfully stopped SparkContext
+26/12/22 20:47:28 INFO ShutdownHookManager: Shutdown hook called
+26/12/22 20:47:28 INFO ShutdownHookManager: Deleting directory /home/sam/winter/rain-check/data/tmp/spark-a47b3c53-2c8e-4040-9aaa-d0720db2e8c4
+26/12/22 20:47:28 INFO ShutdownHookManager: Deleting directory /tmp/spark-71bb95c0-0f2b-425a-89cc-dd4e0a33fbb6
+26/12/22 20:47:28 INFO ShutdownHookManager: Deleting directory /home/sam/winter/rain-check/data/tmp/spark-a47b3c53-2c8e-4040-9aaa-d0720db2e8c4/pyspark-125dd8f7-29f4-482f-b182-2490b4f13faf
+26/12/22 20:47:28 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-d8cc1a23-f5c6-4caf-a019-7549d23d4264

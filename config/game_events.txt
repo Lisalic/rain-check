@@ -1,0 +1,123 @@
+# The customers of the pricing game. All invented. One per line:
+# event | who they are | scene | months | where (* or states) | size (s, m, l) | what they say
+# Scenes: tent stage field market water road farm sky garden film
+Goat yoga morning | Instructor | farm | 4-10 | * | s | The goats hate puddles. The yogis hate wet goats more.
+Outdoor wedding | Bride | garden | 4-10 | * | l | We did not book a tent. Please do not tell my mother.
+Backyard wedding | Groom | garden | 5-10 | * | m | It has never rained on this family. Not once.
+Vow renewal on the beach | Couple | water | 1-12 | CA,FL,TX,SC,NC,GA,AL,MS | m | It poured at the first wedding. Never again.
+Hot air balloon rally | Launch director | sky | 3-10 | * | l | Forty balloons, one field. They do not fly wet.
+Kite festival | Organiser | sky | 3-10 | * | s | Paper kites. Yes, paper. We have been told.
+Drone light show | Show producer | sky | 1-12 | * | l | Three hundred drones. None of them can swim.
+Glider open day | Club secretary | sky | 4-9 | * | s | If the grass is wet, we are just people standing next to gliders.
+Air show | Airfield manager | sky | 4-10 | * | l | The pilots will fly in anything. The crowd will not.
+Paper plane world record attempt | Record holder | sky | 1-12 | * | s | Humidity is the enemy. Rain is the end.
+Fireworks night | Pyrotechnician | sky | 6-9 | * | l | Damp fuses. You do not want to know.
+Star party | Astronomer | sky | 1-12 | AZ,NM,NV,UT,TX,CA,CO,WY,MT | s | One comet. One night. I waited nine years.
+Food truck rally | Promoter | market | 3-11 | * | m | Nobody queues for tacos in a downpour. I checked.
+Chili cook-off | Head judge | market | 9-11 | * | s | Rain dilutes the entries. That is a disqualification.
+Night market | Market manager | market | 4-10 | * | m | A hundred stalls and one extension cord.
+Antiques fair | Dealer | market | 4-10 | * | m | Walnut veneer from 1790. It survived everything but weather.
+Farmers market anniversary | Chair | market | 5-10 | * | s | The cake is taller than the gazebo.
+Used book fair | Librarian | market | 4-10 | * | s | Eleven thousand books on folding tables. Outside. My idea.
+Vinyl record swap | Collector | market | 3-11 | * | s | The sleeves are cardboard and priceless.
+Christmas market | Town clerk | market | 11-12 | * | m | Snow is charming. Rain is a budget meeting.
+Garlic festival | Grower | market | 7-9 | CA,NY,PA,VT,OR,WA,CT,OH | m | People smell us from the highway. In rain, not so far.
+Lobster bake | Harbour master | market | 6-9 | ME,MA,NH,RI,CT | m | The lobsters do not mind. The guests do.
+Crab feast | Rotary treasurer | market | 5-10 | MD,VA,DE,NJ,LA,NC | m | Newspaper tablecloths. Think about that for a second.
+Chile roast | Roaster | market | 8-10 | NM,AZ,CO,TX | s | Propane, fire and forty sacks of green chile.
+Peach festival | Pageant director | market | 6-8 | GA,SC,AL,TX,CO,PA | m | The Peach Queen has silk shoes.
+Barbecue championship | Pitmaster | market | 4-10 | TX,TN,MO,KS,NC,SC,AR,OK,AL,GA,KY | l | Eighteen hours of smoke. One cloud could end me.
+Crawfish boil | Boil captain | market | 3-6 | LA,TX,MS,AL | m | We boil in water. We do not serve in it.
+Pancake breakfast | Fire chief | market | 5-10 | * | s | We can put out fires. We cannot un-soggy a pancake.
+Pumpkin weigh-off | Weighmaster | farm | 9-11 | * | m | A wet pumpkin weighs more. There was a scandal.
+Corn maze opening | Farmer | farm | 9-11 | * | m | Mud plus maze equals lawsuits.
+Sheepdog trials | Shepherd | farm | 4-10 | * | s | The dogs are fine. The judges are eighty.
+Tractor pull | Announcer | farm | 5-9 | * | m | A muddy track is a very short tractor pull.
+County fair opening day | Fair board chair | farm | 7-9 | * | l | The pig races start at noon. The pigs are ready.
+Alpaca fashion show | Breeder | farm | 5-10 | * | s | It takes three days to blow-dry an alpaca.
+Hay auction | Auctioneer | farm | 6-10 | * | m | Dry hay is money. Wet hay is compost.
+Beekeepers picnic | Head beekeeper | farm | 5-9 | * | s | Bees stay in when it rains. So do beekeepers.
+Rodeo finals | Arena boss | farm | 4-10 | TX,OK,WY,MT,CO,NE,KS,NM,AZ,UT,ID,NV,SD,ND,OR | l | Bulls are hard enough when they are not slippery.
+Vineyard harvest dinner | Winemaker | garden | 8-10 | CA,OR,WA,NY,VA,TX,MI | l | Long table, white linen, two hundred candles.
+Lavender field supper | Host | garden | 6-8 | WA,OR,CA,TX,MI,NY,PA | m | It is bring your own lavender. That is, there is a lot.
+Cherry blossom picnic | Garden director | garden | 3-5 | * | m | The petals last six days. I need one of them dry.
+Croquet championship | Club president | garden | 5-9 | * | s | White trousers. Mandatory.
+Garden gnome convention | Gnome keeper | garden | 4-10 | * | s | Four hundred gnomes. Hand painted. Water based.
+High tea on the lawn | Duchess of the tea society | garden | 5-9 | * | s | One does not serve scones under a tarpaulin.
+Rose show | Judge | garden | 5-7 | * | s | A wet rose is a different category.
+Sculpture garden gala | Curator | garden | 5-10 | * | l | One of the sculptures is made of sugar.
+Baby shower in the park | Grandmother to be | garden | 3-11 | * | s | The only shower that day should be mine.
+Graduation party | Proud father | garden | 5-6 | * | s | It took him seven years. It will not rain.
+Family reunion | Family historian | tent | 5-10 | * | m | Ninety cousins, one covered porch. Do the maths.
+Circus under the stars | Ringmaster | tent | 4-10 | * | l | We sold the big top. Long story.
+Oktoberfest | Brewer | tent | 9-10 | * | m | Beer should be wet on one side of the glass.
+Renaissance fair | Queen of the realm | tent | 4-10 | * | l | Chain mail rusts, my lord.
+Medieval joust | Knight | tent | 4-10 | * | m | Sixty pounds of armour. I sink in mud. Slowly.
+Tent revival | Choir leader | tent | 6-9 | TN,KY,GA,AL,MS,SC,NC,AR,LA,TX,OK | m | We prayed about the weather. We also called you.
+Company picnic | Head of fun | tent | 5-9 | * | m | If it rains, we do trust falls indoors. Help us.
+Scout jamboree | Troop leader | tent | 6-8 | * | m | They have a badge for rain. The parents do not.
+Bluegrass weekend | Banjo player | stage | 5-10 | * | m | A banjo in the rain sounds like regret.
+Jazz on the green | Bandleader | stage | 5-9 | * | m | The piano is on loan. The owner is watching.
+Heavy metal festival | Stage manager | stage | 5-9 | * | l | We are not scared of rain. The amplifiers are.
+Shakespeare in the park | Director | stage | 6-9 | * | m | The Tempest. Yes. I know.
+Outdoor opera | Soprano | stage | 6-9 | * | l | I do not sing in a poncho.
+Symphony in the park | Conductor | stage | 6-9 | * | l | A cello costs more than your car.
+Battle of the bands | Teacher | stage | 5-10 | * | s | Nine bands. Seven are called Thunder.
+Open mic night | Poet | stage | 4-10 | * | s | My poem is about rain. I would like it to stay a metaphor.
+Mariachi festival | Trumpeter | stage | 2-11 | TX,NM,AZ,CA,NV,CO | m | The suits are embroidered by hand. By my aunt.
+Drive-in movie night | Projectionist | film | 4-10 | * | m | Wipers on during the love scene. It ruins it.
+Silent film with live organ | Organist | film | 5-9 | * | s | The organ is from 1924. So am I, nearly.
+Desert film shoot | Producer | film | 1-12 | AZ,NM,UT,NV,CA,TX | l | The script says drought. The script cost a fortune.
+Car commercial | Location scout | film | 1-12 | * | l | One take. One cliff. One very shiny car.
+Music video | Director | film | 1-12 | * | m | Forty dancers in paper costumes. It is art.
+Wildlife documentary | Camera operator | film | 3-11 | * | m | We need one dry day and one cooperative badger.
+Period drama battle scene | Assistant director | film | 4-10 | * | l | Three hundred extras in wool uniforms.
+Statue unveiling | Mayor | film | 3-11 | * | s | I wrote a forty minute speech. Outdoors.
+Regatta | Commodore | water | 5-9 | * | m | Yes, boats. No, the spectators are not boats.
+Cardboard boat race | Physics teacher | water | 5-9 | * | s | They are meant to sink during the race. Not before it.
+Dragon boat festival | Drummer | water | 5-9 | * | m | The dragon heads are papier-mache.
+Fishing derby | Tackle shop owner | water | 4-10 | * | s | The fish love rain. The sponsors do not.
+Surf contest | Contest director | water | 1-12 | CA,FL,NC,TX,OR,NJ | m | The surfers arrive wet. The judges must not.
+Rubber duck race | Charity chair | water | 4-9 | * | s | Ten thousand ducks. The creek must stay polite.
+Lake swim | Race director | water | 6-8 | * | m | Funny how swimmers cancel for rain.
+Sandcastle championship | Master builder | water | 4-10 | CA,FL,TX,NC,SC,OR,NJ,DE,MD,MI,WA | s | Four days to build. Four minutes to lose.
+Marathon | Race director | road | 1-12 | * | l | Runners are fine. The finish line party is not.
+Vintage car parade | Club president | road | 4-10 | * | m | There are nine left in the world. None have a roof.
+Soapbox derby | Head marshal | road | 5-9 | * | s | No brakes, no roof, average age eleven.
+Bicycle race | Race organizer | road | 4-10 | * | m | Slick roads mean crashes and cancellations.
+Pride parade | Float builder | road | 6-6 | * | l | Two tons of glitter. You cannot un-wet glitter.
+Fourth of July parade | Parade marshal | road | 7-7 | * | m | Uncle Sam is on stilts.
+Mardi Gras parade | Krewe captain | road | 2-3 | LA,AL,MS,TX,FL | l | Feathers. Everything is feathers.
+Halloween parade | Costume judge | road | 10-10 | * | m | Last year a ghost dissolved.
+Homecoming parade | Band director | road | 9-10 | * | s | The tubas fill up. Then they pour.
+Street chalk festival | Chalk artist | road | 4-10 | * | s | I paint in chalk. On the ground. I live dangerously.
+Skateboard contest | Ramp builder | road | 3-11 | * | s | Wet plywood plus teenagers.
+Motorcycle rally | Road captain | road | 5-9 | * | l | We are tough. Our leather is not.
+Block party | Neighbour | road | 5-9 | * | s | We finally got everyone to agree on a date.
+Inflatable obstacle run | Operator | road | 4-10 | * | m | A bouncy castle in a storm is a boat.
+Little league final | Coach | field | 5-7 | * | s | They have practised sliding. In dirt. Not soup.
+Minor league double-header | Groundskeeper | field | 4-9 | * | l | I have a tarp. It has holes.
+Charity cricket match | Captain | field | 5-9 | * | s | Three days of rules, one cloud, no result.
+Tennis invitational | Tournament referee | field | 3-10 | * | l | We play on grass. We slip on grass.
+Golf fundraiser | Hospital chair | field | 3-11 | * | l | The donors own umbrellas. They will not use them.
+Ultimate frisbee nationals | Team captain | field | 4-10 | * | m | We have no referee. Let alone a rain plan.
+Lawn mower race | Grounds champion | field | 5-9 | * | s | Top speed: nine miles an hour. Pride: unlimited.
+Highland games | Caber tosser | field | 5-10 | * | m | A wet caber goes where it wants.
+Polo final | Host | field | 5-10 | * | l | The horses are worth more than the ground they slip on.
+Dog show | Handler | field | 3-11 | * | m | Forty wet poodles. Imagine the smell. Imagine the noise.
+Egg hunt | Head rabbit | field | 3-4 | * | s | The eggs are chocolate. The suit is not waterproof.
+Archery open | Range master | field | 4-10 | * | s | Feathers and rain. Ask any chicken.
+School field day | Principal | field | 5-6 | * | s | Six hundred children and one gymnasium. I beg you.
+Turkey trot | Turkey | field | 11-11 | * | s | I run in the costume. It holds eleven litres.
+New Year polar plunge | Lifeguard | water | 1-1 | * | s | They will jump in a frozen lake. They will not stand in rain.
+Spring training opener | Ballpark manager | field | 2-3 | AZ,FL | l | Half of Michigan flew here for the sunshine.
+Citrus festival | Grove owner | market | 1-3 | FL,CA,TX,AZ | m | We squeeze oranges. The sky stays out of it.
+Winter lights walk | Electrician | garden | 11-12 | * | m | Ninety thousand bulbs. I tested them all. Dry.
+Cranberry harvest day | Bog owner | farm | 9-10 | MA,NJ,WI,OR,WA | s | We flood the bog ourselves, thank you.
+Maple weekend | Sugar maker | farm | 3-3 | VT,NH,ME,NY,MA,CT,PA,WI,MI | s | The pancakes are ready. The road is mostly mud already.
+Sunflower photo days | Farm owner | farm | 7-9 | * | s | They pay to stand in my field and look wistful.
+Ice cream social | Pastor | garden | 6-8 | * | s | Melting we can manage. Dripping from above we cannot.
+Lighthouse open day | Keeper | water | 5-10 | ME,MA,MI,NC,FL,OR,WA,CA,NY,RI,WI,OH | s | Two hundred steps, one railing, no roof on top.
+Outdoor chess tournament | Grandmaster | garden | 3-11 | * | s | My clock is electric. My patience is not waterproof.
+Mural painting day | Muralist | road | 4-10 | * | s | Sixty feet of wet paint. I need it to dry, not travel.
+Mass proposal attempt | Planner | sky | 2-10 | * | m | Two hundred people propose at once. Four know already.

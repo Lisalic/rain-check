@@ -1,0 +1,266 @@
+# command:  flock ../.heavy.lock nice -n 19 .venv/bin/python -m raincheck.replay
+# date:     2026-12-23T22:22:43+00:00
+# code:     uncommitted, source sha256 59061afd7fad0d33
+# hardware: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz, 12 threads shared with other jobs, load 2.18
+
+0.10 1985 {'average': (4406, 0.69, 'ok'), 'model': (3976, 0.7, 'ok'), 'storms': (3976, 0.7, 'ok'), 'limits': (3971, 0.7, 'ok')}
+0.10 1986 {'average': (4656, 0.84, 'ok'), 'model': (4207, 0.85, 'ok'), 'storms': (4157, 0.84, 'ok'), 'limits': (4155, 0.84, 'ok')}
+0.10 1987 {'average': (4674, 0.75, 'ok'), 'model': (4251, 0.75, 'ok'), 'storms': (4193, 0.74, 'ok'), 'limits': (4196, 0.74, 'ok')}
+0.10 1988 {'average': (4622, 0.66, 'ok'), 'model': (4248, 0.67, 'ok'), 'storms': (4191, 0.67, 'ok'), 'limits': (4192, 0.67, 'ok')}
+0.10 1989 {'average': (4760, 0.79, 'ok'), 'model': (4439, 0.8, 'ok'), 'storms': (4376, 0.8, 'ok'), 'limits': (4374, 0.8, 'ok')}
+0.10 1990 {'average': (4594, 0.82, 'ok'), 'model': (4282, 0.83, 'ok'), 'storms': (4234, 0.82, 'ok'), 'limits': (4236, 0.82, 'ok')}
+0.10 1991 {'average': (4679, 0.79, 'ok'), 'model': (4373, 0.78, 'ok'), 'storms': (4313, 0.76, 'ok'), 'limits': (4316, 0.77, 'ok')}
+0.10 1992 {'average': (4661, 0.85, 'ok'), 'model': (4329, 0.84, 'ok'), 'storms': (4284, 0.83, 'ok'), 'limits': (4281, 0.83, 'ok')}
+0.10 1993 {'average': (4539, 0.87, 'ok'), 'model': (4188, 0.87, 'ok'), 'storms': (4132, 0.87, 'ok'), 'limits': (4135, 0.87, 'ok')}
+0.10 1994 {'average': (4589, 0.88, 'ok'), 'model': (4252, 0.87, 'ok'), 'storms': (4210, 0.86, 'ok'), 'limits': (4211, 0.86, 'ok')}
+0.10 1995 {'average': (4577, 0.75, 'ok'), 'model': (4263, 0.73, 'ok'), 'storms': (4214, 0.71, 'ok'), 'limits': (4215, 0.72, 'ok')}
+0.10 1996 {'average': (4462, 0.8, 'ok'), 'model': (4142, 0.78, 'ok'), 'storms': (4104, 0.77, 'ok'), 'limits': (4099, 0.77, 'ok')}
+0.10 1997 {'average': (4574, 0.91, 'FAILED'), 'model': (4254, 0.89, 'FAILED'), 'storms': (4236, 0.88, 'ok'), 'limits': (4236, 0.88, 'ok')}
+0.10 1998 {'average': (4484, 0.74, 'ok'), 'model': (4125, 0.71, 'ok'), 'storms': (4071, 0.7, 'ok'), 'limits': (4066, 0.7, 'ok')}
+0.10 1999 {'average': (4520, 0.73, 'ok'), 'model': (4192, 0.71, 'ok'), 'storms': (4139, 0.7, 'ok'), 'limits': (4143, 0.7, 'ok')}
+0.10 2000 {'average': (4562, 0.81, 'ok'), 'model': (4267, 0.82, 'ok'), 'storms': (4240, 0.82, 'ok'), 'limits': (4234, 0.82, 'ok')}
+0.10 2001 {'average': (4576, 0.88, 'ok'), 'model': (4337, 0.89, 'ok'), 'storms': (4296, 0.87, 'ok'), 'limits': (4292, 0.87, 'ok')}
+0.10 2002 {'average': (4601, 0.79, 'ok'), 'model': (4360, 0.8, 'ok'), 'storms': (4314, 0.79, 'ok'), 'limits': (4314, 0.79, 'ok')}
+0.10 2003 {'average': (4437, 0.89, 'ok'), 'model': (4199, 0.93, 'FAILED'), 'storms': (4159, 0.92, 'ok'), 'limits': (4158, 0.92, 'ok')}
+0.10 2004 {'average': (4672, 0.79, 'ok'), 'model': (4390, 0.77, 'ok'), 'storms': (4326, 0.76, 'ok'), 'limits': (4325, 0.76, 'ok')}
+0.10 2005 {'average': (4494, 0.77, 'ok'), 'model': (4205, 0.78, 'ok'), 'storms': (4168, 0.77, 'ok'), 'limits': (4170, 0.77, 'ok')}
+0.10 2006 {'average': (4708, 0.89, 'ok'), 'model': (4352, 0.87, 'ok'), 'storms': (4300, 0.87, 'ok'), 'limits': (4297, 0.87, 'ok')}
+0.10 2007 {'average': (4791, 0.85, 'ok'), 'model': (4455, 0.86, 'ok'), 'storms': (4416, 0.85, 'ok'), 'limits': (4417, 0.85, 'ok')}
+0.10 2008 {'average': (4547, 0.78, 'ok'), 'model': (4302, 0.78, 'ok'), 'storms': (4262, 0.77, 'ok'), 'limits': (4260, 0.77, 'ok')}
+0.10 2009 {'average': (4785, 0.9, 'ok'), 'model': (4311, 0.91, 'FAILED'), 'storms': (4251, 0.9, 'ok'), 'limits': (4251, 0.9, 'ok')}
+0.10 2010 {'average': (4913, 0.73, 'ok'), 'model': (4424, 0.72, 'ok'), 'storms': (4374, 0.71, 'ok'), 'limits': (4369, 0.71, 'ok')}
+0.10 2011 {'average': (4827, 0.79, 'ok'), 'model': (4365, 0.8, 'ok'), 'storms': (4315, 0.8, 'ok'), 'limits': (4315, 0.79, 'ok')}
+0.10 2012 {'average': (4829, 0.74, 'ok'), 'model': (4428, 0.76, 'ok'), 'storms': (4362, 0.74, 'ok'), 'limits': (4361, 0.74, 'ok')}
+0.10 2013 {'average': (4934, 0.75, 'ok'), 'model': (4582, 0.75, 'ok'), 'storms': (4538, 0.74, 'ok'), 'limits': (4535, 0.74, 'ok')}
+0.10 2014 {'average': (4931, 0.75, 'ok'), 'model': (4565, 0.75, 'ok'), 'storms': (4511, 0.74, 'ok'), 'limits': (4509, 0.74, 'ok')}
+0.10 2015 {'average': (4770, 0.86, 'ok'), 'model': (4422, 0.83, 'ok'), 'storms': (4382, 0.83, 'ok'), 'limits': (4382, 0.83, 'ok')}
+0.10 2016 {'average': (4786, 0.82, 'ok'), 'model': (4426, 0.8, 'ok'), 'storms': (4395, 0.8, 'ok'), 'limits': (4393, 0.8, 'ok')}
+0.10 2017 {'average': (4852, 0.8, 'ok'), 'model': (4498, 0.78, 'ok'), 'storms': (4445, 0.77, 'ok'), 'limits': (4448, 0.77, 'ok')}
+0.10 2018 {'average': (4893, 0.94, 'FAILED'), 'model': (4525, 0.93, 'FAILED'), 'storms': (4487, 0.92, 'ok'), 'limits': (4484, 0.92, 'ok')}
+0.10 2019 {'average': (4744, 0.91, 'ok'), 'model': (4431, 0.9, 'ok'), 'storms': (4370, 0.89, 'ok'), 'limits': (4373, 0.89, 'ok')}
+0.10 2020 {'average': (4690, 0.8, 'ok'), 'model': (4313, 0.76, 'ok'), 'storms': (4283, 0.75, 'ok'), 'limits': (4286, 0.75, 'ok')}
+0.10 2021 {'average': (4668, 0.85, 'ok'), 'model': (4343, 0.84, 'ok'), 'storms': (4308, 0.83, 'ok'), 'limits': (4309, 0.83, 'ok')}
+0.10 2022 {'average': (4674, 0.7, 'ok'), 'model': (4305, 0.69, 'ok'), 'storms': (4261, 0.69, 'ok'), 'limits': (4255, 0.69, 'ok')}
+0.10 2023 {'average': (4697, 0.97, 'FAILED'), 'model': (4334, 0.96, 'FAILED'), 'storms': (4300, 0.95, 'ok'), 'limits': (4302, 0.95, 'ok')}
+0.10 2024 {'average': (4755, 0.89, 'ok'), 'model': (4401, 0.87, 'ok'), 'storms': (4371, 0.86, 'ok'), 'limits': (4367, 0.86, 'ok')}
+0.10 2025 {'average': (4680, 0.71, 'ok'), 'model': (4338, 0.7, 'ok'), 'storms': (4306, 0.69, 'ok'), 'limits': (4307, 0.69, 'ok')}
+0.10 {
+ "average": {
+  "label": "Historical average, storms ignored",
+  "policies": 191613,
+  "premium": 27822576446,
+  "paid": 22555690638,
+  "expected": 23261554853,
+  "years_failed": 3,
+  "years": 41,
+  "loss_ratio": 0.8107,
+  "mean_simulated_failure_rate": 0.06877
+ },
+ "limits": {
+  "label": "Rain model, storms counted, limits",
+  "policies": 175539,
+  "premium": 26249668618,
+  "paid": 20923361465,
+  "expected": 21165369780,
+  "years_failed": 0,
+  "years": 41,
+  "loss_ratio": 0.7971,
+  "mean_simulated_failure_rate": 0.00511
+ },
+ "model": {
+  "label": "Rain model, storms ignored",
+  "policies": 177399,
+  "premium": 26206850119,
+  "paid": 21081215192,
+  "expected": 21341210941,
+  "years_failed": 5,
+  "years": 41,
+  "loss_ratio": 0.8044,
+  "mean_simulated_failure_rate": 0.14784
+ },
+ "storms": {
+  "label": "Rain model, storms counted",
+  "policies": 175570,
+  "premium": 26253704549,
+  "paid": 20935372217,
+  "expected": 21180365643,
+  "years_failed": 0,
+  "years": 41,
+  "loss_ratio": 0.7974,
+  "mean_simulated_failure_rate": 0.00506
+ }
+}
+0.25 1985 {'average': (4231, 0.67, 'ok'), 'model': (3749, 0.66, 'ok'), 'storms': (3749, 0.66, 'ok'), 'limits': (3743, 0.66, 'ok')}
+0.25 1986 {'average': (4549, 0.84, 'ok'), 'model': (4056, 0.84, 'ok'), 'storms': (4015, 0.84, 'ok'), 'limits': (4012, 0.83, 'ok')}
+0.25 1987 {'average': (4581, 0.75, 'ok'), 'model': (4114, 0.77, 'ok'), 'storms': (4068, 0.76, 'ok'), 'limits': (4069, 0.76, 'ok')}
+0.25 1988 {'average': (4536, 0.7, 'ok'), 'model': (4116, 0.71, 'ok'), 'storms': (4042, 0.7, 'ok'), 'limits': (4039, 0.7, 'ok')}
+0.25 1989 {'average': (4676, 0.8, 'ok'), 'model': (4308, 0.82, 'ok'), 'storms': (4233, 0.81, 'ok'), 'limits': (4231, 0.81, 'ok')}
+0.25 1990 {'average': (4489, 0.84, 'ok'), 'model': (4127, 0.85, 'ok'), 'storms': (4068, 0.84, 'ok'), 'limits': (4068, 0.84, 'ok')}
+0.25 1991 {'average': (4573, 0.84, 'ok'), 'model': (4183, 0.82, 'ok'), 'storms': (4109, 0.8, 'ok'), 'limits': (4107, 0.8, 'ok')}
+0.25 1992 {'average': (4544, 0.81, 'ok'), 'model': (4178, 0.81, 'ok'), 'storms': (4109, 0.8, 'ok'), 'limits': (4108, 0.8, 'ok')}
+0.25 1993 {'average': (4402, 0.88, 'ok'), 'model': (4006, 0.9, 'ok'), 'storms': (3934, 0.88, 'ok'), 'limits': (3934, 0.88, 'ok')}
+0.25 1994 {'average': (4460, 0.89, 'ok'), 'model': (4069, 0.91, 'ok'), 'storms': (4018, 0.89, 'ok'), 'limits': (4018, 0.89, 'ok')}
+0.25 1995 {'average': (4458, 0.69, 'ok'), 'model': (4075, 0.69, 'ok'), 'storms': (4025, 0.68, 'ok'), 'limits': (4029, 0.69, 'ok')}
+0.25 1996 {'average': (4357, 0.87, 'ok'), 'model': (3951, 0.86, 'ok'), 'storms': (3909, 0.85, 'ok'), 'limits': (3909, 0.85, 'ok')}
+0.25 1997 {'average': (4444, 0.89, 'ok'), 'model': (4062, 0.87, 'ok'), 'storms': (4012, 0.86, 'ok'), 'limits': (4012, 0.86, 'ok')}
+0.25 1998 {'average': (4368, 0.78, 'ok'), 'model': (3963, 0.73, 'ok'), 'storms': (3901, 0.72, 'ok'), 'limits': (3903, 0.72, 'ok')}
+0.25 1999 {'average': (4403, 0.68, 'ok'), 'model': (3999, 0.65, 'ok'), 'storms': (3946, 0.64, 'ok'), 'limits': (3946, 0.64, 'ok')}
+0.25 2000 {'average': (4430, 0.86, 'ok'), 'model': (4071, 0.85, 'ok'), 'storms': (4027, 0.84, 'ok'), 'limits': (4025, 0.84, 'ok')}
+0.25 2001 {'average': (4453, 0.87, 'ok'), 'model': (4174, 0.89, 'ok'), 'storms': (4130, 0.89, 'ok'), 'limits': (4132, 0.88, 'ok')}
+0.25 2002 {'average': (4468, 0.81, 'ok'), 'model': (4161, 0.82, 'ok'), 'storms': (4106, 0.82, 'ok'), 'limits': (4102, 0.81, 'ok')}
+0.25 2003 {'average': (4313, 0.85, 'ok'), 'model': (4034, 0.88, 'ok'), 'storms': (3972, 0.86, 'ok'), 'limits': (3972, 0.86, 'ok')}
+0.25 2004 {'average': (4534, 0.81, 'ok'), 'model': (4184, 0.78, 'ok'), 'storms': (4107, 0.76, 'ok'), 'limits': (4104, 0.76, 'ok')}
+0.25 2005 {'average': (4384, 0.71, 'ok'), 'model': (4033, 0.69, 'ok'), 'storms': (3975, 0.68, 'ok'), 'limits': (3975, 0.68, 'ok')}
+0.25 2006 {'average': (4572, 0.95, 'FAILED'), 'model': (4138, 0.93, 'FAILED'), 'storms': (4095, 0.91, 'ok'), 'limits': (4092, 0.92, 'ok')}
+0.25 2007 {'average': (4659, 0.83, 'ok'), 'model': (4244, 0.84, 'ok'), 'storms': (4187, 0.81, 'ok'), 'limits': (4187, 0.82, 'ok')}
+0.25 2008 {'average': (4442, 0.74, 'ok'), 'model': (4136, 0.75, 'ok'), 'storms': (4076, 0.73, 'ok'), 'limits': (4081, 0.74, 'ok')}
+0.25 2009 {'average': (4678, 0.91, 'ok'), 'model': (4073, 0.89, 'ok'), 'storms': (4030, 0.88, 'ok'), 'limits': (4030, 0.88, 'ok')}
+0.25 2010 {'average': (4781, 0.79, 'ok'), 'model': (4178, 0.75, 'ok'), 'storms': (4092, 0.74, 'ok'), 'limits': (4092, 0.73, 'ok')}
+0.25 2011 {'average': (4725, 0.84, 'ok'), 'model': (4183, 0.83, 'ok'), 'storms': (4115, 0.83, 'ok'), 'limits': (4116, 0.82, 'ok')}
+0.25 2012 {'average': (4720, 0.71, 'ok'), 'model': (4253, 0.7, 'ok'), 'storms': (4165, 0.69, 'ok'), 'limits': (4162, 0.69, 'ok')}
+0.25 2013 {'average': (4818, 0.71, 'ok'), 'model': (4364, 0.73, 'ok'), 'storms': (4303, 0.72, 'ok'), 'limits': (4301, 0.72, 'ok')}
+0.25 2014 {'average': (4831, 0.73, 'ok'), 'model': (4362, 0.7, 'ok'), 'storms': (4293, 0.69, 'ok'), 'limits': (4288, 0.69, 'ok')}
+0.25 2015 {'average': (4646, 0.89, 'ok'), 'model': (4186, 0.86, 'ok'), 'storms': (4130, 0.85, 'ok'), 'limits': (4127, 0.85, 'ok')}
+0.25 2016 {'average': (4667, 0.8, 'ok'), 'model': (4238, 0.79, 'ok'), 'storms': (4175, 0.78, 'ok'), 'limits': (4175, 0.78, 'ok')}
+0.25 2017 {'average': (4718, 0.79, 'ok'), 'model': (4235, 0.77, 'ok'), 'storms': (4173, 0.76, 'ok'), 'limits': (4180, 0.76, 'ok')}
+0.25 2018 {'average': (4776, 0.97, 'FAILED'), 'model': (4302, 0.96, 'FAILED'), 'storms': (4276, 0.95, 'ok'), 'limits': (4267, 0.95, 'ok')}
+0.25 2019 {'average': (4611, 0.88, 'ok'), 'model': (4217, 0.88, 'ok'), 'storms': (4160, 0.87, 'ok'), 'limits': (4160, 0.87, 'ok')}
+0.25 2020 {'average': (4593, 0.79, 'ok'), 'model': (4128, 0.75, 'ok'), 'storms': (4077, 0.74, 'ok'), 'limits': (4080, 0.74, 'ok')}
+0.25 2021 {'average': (4571, 0.83, 'ok'), 'model': (4116, 0.83, 'ok'), 'storms': (4079, 0.82, 'ok'), 'limits': (4078, 0.82, 'ok')}
+0.25 2022 {'average': (4542, 0.68, 'ok'), 'model': (4102, 0.68, 'ok'), 'storms': (4046, 0.67, 'ok'), 'limits': (4049, 0.67, 'ok')}
+0.25 2023 {'average': (4582, 0.98, 'FAILED'), 'model': (4151, 0.95, 'FAILED'), 'storms': (4091, 0.93, 'ok'), 'limits': (4092, 0.93, 'ok')}
+0.25 2024 {'average': (4637, 0.85, 'ok'), 'model': (4200, 0.83, 'ok'), 'storms': (4173, 0.83, 'ok'), 'limits': (4169, 0.83, 'ok')}
+0.25 2025 {'average': (4549, 0.7, 'ok'), 'model': (4149, 0.68, 'ok'), 'storms': (4095, 0.68, 'ok'), 'limits': (4100, 0.68, 'ok')}
+0.25 {
+ "average": {
+  "label": "Historical average, storms ignored",
+  "policies": 186771,
+  "premium": 18315475498,
+  "paid": 14832523279,
+  "expected": 15269690960,
+  "years_failed": 3,
+  "years": 41,
+  "loss_ratio": 0.8098,
+  "mean_simulated_failure_rate": 0.06038
+ },
+ "limits": {
+  "label": "Rain model, storms counted, limits",
+  "policies": 167264,
+  "premium": 17020810796,
+  "paid": 13473035931,
+  "expected": 13572929185,
+  "years_failed": 0,
+  "years": 41,
+  "loss_ratio": 0.7916,
+  "mean_simulated_failure_rate": 0.00512
+ },
+ "model": {
+  "label": "Rain model, storms ignored",
+  "policies": 169568,
+  "premium": 17001662445,
+  "paid": 13634410212,
+  "expected": 13721925948,
+  "years_failed": 3,
+  "years": 41,
+  "loss_ratio": 0.8019,
+  "mean_simulated_failure_rate": 0.13971
+ },
+ "storms": {
+  "label": "Rain model, storms counted",
+  "policies": 167286,
+  "premium": 17022221285,
+  "paid": 13484210870,
+  "expected": 13580040461,
+  "years_failed": 0,
+  "years": 41,
+  "loss_ratio": 0.7922,
+  "mean_simulated_failure_rate": 0.00503
+ }
+}
+0.50 1985 {'average': (3888, 0.62, 'ok'), 'model': (3411, 0.64, 'ok'), 'storms': (3411, 0.64, 'ok'), 'limits': (3406, 0.64, 'ok')}
+0.50 1986 {'average': (4396, 0.74, 'ok'), 'model': (3845, 0.78, 'ok'), 'storms': (3770, 0.77, 'ok'), 'limits': (3765, 0.77, 'ok')}
+0.50 1987 {'average': (4390, 0.73, 'ok'), 'model': (3872, 0.76, 'ok'), 'storms': (3769, 0.75, 'ok'), 'limits': (3771, 0.75, 'ok')}
+0.50 1988 {'average': (4382, 0.64, 'ok'), 'model': (3858, 0.64, 'ok'), 'storms': (3789, 0.62, 'ok'), 'limits': (3791, 0.62, 'ok')}
+0.50 1989 {'average': (4523, 0.8, 'ok'), 'model': (4066, 0.81, 'ok'), 'storms': (3968, 0.79, 'ok'), 'limits': (3963, 0.78, 'ok')}
+0.50 1990 {'average': (4364, 0.77, 'ok'), 'model': (3940, 0.8, 'ok'), 'storms': (3842, 0.79, 'ok'), 'limits': (3841, 0.79, 'ok')}
+0.50 1991 {'average': (4397, 0.92, 'ok'), 'model': (3942, 0.88, 'ok'), 'storms': (3857, 0.87, 'ok'), 'limits': (3856, 0.87, 'ok')}
+0.50 1992 {'average': (4394, 0.72, 'ok'), 'model': (3918, 0.73, 'ok'), 'storms': (3820, 0.72, 'ok'), 'limits': (3820, 0.72, 'ok')}
+0.50 1993 {'average': (4292, 0.86, 'ok'), 'model': (3792, 0.88, 'ok'), 'storms': (3704, 0.85, 'ok'), 'limits': (3704, 0.85, 'ok')}
+0.50 1994 {'average': (4289, 0.78, 'ok'), 'model': (3818, 0.79, 'ok'), 'storms': (3733, 0.76, 'ok'), 'limits': (3733, 0.76, 'ok')}
+0.50 1995 {'average': (4302, 0.72, 'ok'), 'model': (3846, 0.73, 'ok'), 'storms': (3775, 0.73, 'ok'), 'limits': (3780, 0.73, 'ok')}
+0.50 1996 {'average': (4187, 0.89, 'ok'), 'model': (3685, 0.88, 'ok'), 'storms': (3642, 0.88, 'ok'), 'limits': (3640, 0.88, 'ok')}
+0.50 1997 {'average': (4281, 0.91, 'ok'), 'model': (3829, 0.85, 'ok'), 'storms': (3784, 0.84, 'ok'), 'limits': (3786, 0.84, 'ok')}
+0.50 1998 {'average': (4221, 0.71, 'ok'), 'model': (3711, 0.68, 'ok'), 'storms': (3652, 0.66, 'ok'), 'limits': (3654, 0.67, 'ok')}
+0.50 1999 {'average': (4238, 0.71, 'ok'), 'model': (3750, 0.67, 'ok'), 'storms': (3669, 0.66, 'ok'), 'limits': (3670, 0.66, 'ok')}
+0.50 2000 {'average': (4290, 0.82, 'ok'), 'model': (3849, 0.82, 'ok'), 'storms': (3780, 0.8, 'ok'), 'limits': (3782, 0.8, 'ok')}
+0.50 2001 {'average': (4281, 0.85, 'ok'), 'model': (3947, 0.89, 'ok'), 'storms': (3899, 0.86, 'ok'), 'limits': (3901, 0.86, 'ok')}
+0.50 2002 {'average': (4311, 0.85, 'ok'), 'model': (3991, 0.88, 'ok'), 'storms': (3910, 0.85, 'ok'), 'limits': (3907, 0.84, 'ok')}
+0.50 2003 {'average': (4182, 0.85, 'ok'), 'model': (3785, 0.86, 'ok'), 'storms': (3719, 0.85, 'ok'), 'limits': (3721, 0.85, 'ok')}
+0.50 2004 {'average': (4398, 0.86, 'ok'), 'model': (3921, 0.82, 'ok'), 'storms': (3814, 0.82, 'ok'), 'limits': (3816, 0.82, 'ok')}
+0.50 2005 {'average': (4237, 0.7, 'ok'), 'model': (3801, 0.68, 'ok'), 'storms': (3726, 0.68, 'ok'), 'limits': (3725, 0.68, 'ok')}
+0.50 2006 {'average': (4416, 1.0, 'FAILED'), 'model': (3896, 0.97, 'FAILED'), 'storms': (3816, 0.97, 'ok'), 'limits': (3823, 0.97, 'ok')}
+0.50 2007 {'average': (4498, 0.84, 'ok'), 'model': (3987, 0.81, 'ok'), 'storms': (3914, 0.78, 'ok'), 'limits': (3913, 0.78, 'ok')}
+0.50 2008 {'average': (4283, 0.81, 'ok'), 'model': (3875, 0.79, 'ok'), 'storms': (3812, 0.78, 'ok'), 'limits': (3821, 0.78, 'ok')}
+0.50 2009 {'average': (4485, 1.02, 'FAILED'), 'model': (3871, 1.01, 'FAILED'), 'storms': (3798, 1.0, 'ok'), 'limits': (3795, 0.99, 'ok')}
+0.50 2010 {'average': (4607, 0.79, 'ok'), 'model': (3879, 0.8, 'ok'), 'storms': (3797, 0.8, 'ok'), 'limits': (3797, 0.79, 'ok')}
+0.50 2011 {'average': (4549, 0.78, 'ok'), 'model': (3898, 0.78, 'ok'), 'storms': (3819, 0.77, 'ok'), 'limits': (3823, 0.77, 'ok')}
+0.50 2012 {'average': (4544, 0.68, 'ok'), 'model': (3977, 0.66, 'ok'), 'storms': (3898, 0.66, 'ok'), 'limits': (3897, 0.66, 'ok')}
+0.50 2013 {'average': (4637, 0.73, 'ok'), 'model': (4071, 0.74, 'ok'), 'storms': (4017, 0.72, 'ok'), 'limits': (4017, 0.72, 'ok')}
+0.50 2014 {'average': (4642, 0.64, 'ok'), 'model': (4077, 0.63, 'ok'), 'storms': (4009, 0.62, 'ok'), 'limits': (4003, 0.62, 'ok')}
+0.50 2015 {'average': (4458, 0.99, 'FAILED'), 'model': (3924, 0.93, 'ok'), 'storms': (3846, 0.91, 'ok'), 'limits': (3843, 0.91, 'ok')}
+0.50 2016 {'average': (4475, 0.73, 'ok'), 'model': (3933, 0.66, 'ok'), 'storms': (3855, 0.66, 'ok'), 'limits': (3861, 0.65, 'ok')}
+0.50 2017 {'average': (4512, 0.74, 'ok'), 'model': (3988, 0.71, 'ok'), 'storms': (3928, 0.71, 'ok'), 'limits': (3924, 0.71, 'ok')}
+0.50 2018 {'average': (4610, 1.1, 'FAILED'), 'model': (4062, 1.1, 'FAILED'), 'storms': (4023, 1.09, 'ok'), 'limits': (4022, 1.09, 'ok')}
+0.50 2019 {'average': (4423, 0.93, 'ok'), 'model': (3920, 0.92, 'ok'), 'storms': (3850, 0.9, 'ok'), 'limits': (3850, 0.9, 'ok')}
+0.50 2020 {'average': (4392, 0.79, 'ok'), 'model': (3835, 0.75, 'ok'), 'storms': (3794, 0.73, 'ok'), 'limits': (3796, 0.73, 'ok')}
+0.50 2021 {'average': (4359, 0.79, 'ok'), 'model': (3811, 0.76, 'ok'), 'storms': (3752, 0.76, 'ok'), 'limits': (3754, 0.76, 'ok')}
+0.50 2022 {'average': (4369, 0.64, 'ok'), 'model': (3842, 0.63, 'ok'), 'storms': (3786, 0.62, 'ok'), 'limits': (3786, 0.62, 'ok')}
+0.50 2023 {'average': (4345, 0.96, 'ok'), 'model': (3837, 0.94, 'ok'), 'storms': (3774, 0.93, 'ok'), 'limits': (3770, 0.93, 'ok')}
+0.50 2024 {'average': (4425, 0.86, 'ok'), 'model': (3889, 0.8, 'ok'), 'storms': (3855, 0.8, 'ok'), 'limits': (3852, 0.79, 'ok')}
+0.50 2025 {'average': (4336, 0.67, 'ok'), 'model': (3856, 0.63, 'ok'), 'storms': (3797, 0.63, 'ok'), 'limits': (3795, 0.63, 'ok')}
+0.50 {
+ "average": {
+  "label": "Historical average, storms ignored",
+  "policies": 179608,
+  "premium": 10753818905,
+  "paid": 8640230798,
+  "expected": 8921255360,
+  "years_failed": 4,
+  "years": 41,
+  "loss_ratio": 0.8035,
+  "mean_simulated_failure_rate": 0.04751
+ },
+ "limits": {
+  "label": "Rain model, storms counted, limits",
+  "policies": 156174,
+  "premium": 9696410063,
+  "paid": 7569993717,
+  "expected": 7593643737,
+  "years_failed": 0,
+  "years": 41,
+  "loss_ratio": 0.7807,
+  "mean_simulated_failure_rate": 0.00522
+ },
+ "model": {
+  "label": "Rain model, storms ignored",
+  "policies": 159005,
+  "premium": 9703752290,
+  "paid": 7684716496,
+  "expected": 7713001178,
+  "years_failed": 3,
+  "years": 41,
+  "loss_ratio": 0.7919,
+  "mean_simulated_failure_rate": 0.12537
+ },
+ "storms": {
+  "label": "Rain model, storms counted",
+  "policies": 156173,
+  "premium": 9697508554,
+  "paid": 7574306701,
+  "expected": 7596757104,
+  "years_failed": 0,
+  "years": 41,
+  "loss_ratio": 0.7811,
+  "mean_simulated_failure_rate": 0.00503
+ }
+}
